@@ -34,15 +34,14 @@ moon phase; backend on Supabase (Postgres + Edge Functions) with Groq-hosted mod
 - `androidx.fragment` is pinned in `gradle/libs.versions.toml` to silence a Play Console advisory; keep the direct dependency.
 - Git push (project exception, set by user 2026-12-06): agents are permanently authorized to push verified commits in this repo without asking each time (still never push secrets or include AI attribution).
 
-## Status (as of 2026-12-06)
-- Project status: **active — v1.1.4 release prep** (source of truth: the brain page).
-- v1.1.4 (`versionCode = 9`): ad-free, `AD_ID` permissions stripped, UI/edge-to-edge/contrast polished, morning reminder `09:00–09:30` window + boot receiver added, Supabase `update-horoscopes` v6 and `00:00` + `00:15` 60s cron jobs live.
+## Status (as of 2026-12-07)
+- Project status: **active — v1.1.4 in Play Console review** (source of truth: the brain page).
+- v1.1.4 (`versionCode = 9`): submitted to Google Play production review (`2026-12-07`); ad-free (`AD_ID` permissions stripped), portrait lock removed (`rememberSaveable` on splash/tab), natal chart wheel & light-theme contrast polished, morning reminder `09:00–09:30` + boot receiver added, Supabase `update-horoscopes` v6 and `00:00` + `00:15` 60s cron jobs live.
 - Google Play closed test (14 days, 20 testers) completed on v1.1.3 (`versionCode = 8`, 2026-09-26).
 
 ## Open items
-- Generate signed `v1.1.4` (`versionCode = 9`) release AAB when ready for Play Console, complete production access questionnaire, and publish to production.
-- Monitor crash rates after production release.
-- Planned v1.2 visual refresh (Stitch design exploration).
+- Verify Play Console Data Safety has no stale ad data flags, submit Non-trader declaration (deadline Feb 2027), and monitor crash rates after production rollout.
+- Planned v1.2 visual refresh (Stitch design exploration): enrich Tarot card visuals/3-card summary/redraw flow and decide bottom-bar placement (Moon tab vs Birth Chart).
 
 ## More context
 Background, decisions and history are in the second brain: `/home/gokcank/ikinci-beyin/projects/astroyorum.md` (read on demand).
