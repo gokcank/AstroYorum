@@ -16,9 +16,12 @@ sealed class HoroscopeUiState {
     data class Error(val message: String) : HoroscopeUiState()
 }
 
-class HoroscopeViewModel : ViewModel() {
-    private val repository = HoroscopeRepository()
-    
+class HoroscopeViewModel internal constructor(
+    private val fetchDailyData: suspend () -> DailyAstroData?
+) : ViewModel() {
+
+    constructor() : this(fetchDailyData = { HoroscopeRepository().getDailyAstroData() })
+
     private val _uiState = MutableStateFlow<HoroscopeUiState>(HoroscopeUiState.Loading)
     val uiState: StateFlow<HoroscopeUiState> = _uiState.asStateFlow()
 
@@ -29,8 +32,8 @@ class HoroscopeViewModel : ViewModel() {
     fun fetchHoroscopes() {
         viewModelScope.launch {
             _uiState.value = HoroscopeUiState.Loading
-            
-            val astroData = repository.getDailyAstroData()
+
+            val astroData = fetchDailyData()
             if (astroData != null && astroData.horoscopes.isNotEmpty()) {
                 _uiState.value = HoroscopeUiState.Success(astroData)
             } else {
