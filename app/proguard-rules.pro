@@ -9,8 +9,8 @@
 -dontwarn androidx.work.**
 -dontwarn androidx.room.**
 
-# Keep models for Serialization/Firestore
--keep class com.example.astroyorum.data.** { *; }
+# Keep models for Serialization/Supabase
+-keep class com.gokcank.astroyorum.data.** { *; }
 
 # standard
 -keepattributes SourceFile,LineNumberTable
