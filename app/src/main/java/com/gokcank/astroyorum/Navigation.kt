@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +47,7 @@ fun MainNavigation(
 
     val isOnboardingDone by repo.isOnboardingDone.collectAsStateWithLifecycle(false)
     val userProfile by repo.userProfile.collectAsStateWithLifecycle(UserProfile())
-    var showSplash by remember { mutableStateOf(true) }
+    var showSplash by rememberSaveable { mutableStateOf(true) }
 
     if (showSplash) {
         SplashScreen(
@@ -125,7 +126,7 @@ private fun AstroMainApp(
     onSaveProfile: (UserProfile) -> Unit,
     horoscopeViewModel: com.gokcank.astroyorum.ui.main.HoroscopeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 ) {
-    var currentTab by remember { mutableIntStateOf(0) }
+    var currentTab by rememberSaveable { mutableIntStateOf(0) }
     val backStack = rememberNavBackStack(HomeTab)
 
     val navItems = listOf(
