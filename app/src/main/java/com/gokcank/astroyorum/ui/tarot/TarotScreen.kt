@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gokcank.astroyorum.ads.BannerAdView
 import com.gokcank.astroyorum.data.TarotCard
 import com.gokcank.astroyorum.data.TarotDatabase
 import com.gokcank.astroyorum.theme.*
@@ -124,15 +123,6 @@ fun TarotScreen(modifier: Modifier = Modifier) {
                         )
                     }
                 }
-            }
-
-            // ─── Reklam ─────────────────────────────────────────────────────
-            item {
-                BannerAdView(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                )
             }
 
             // ─── Major Arcana hakkında bilgi ────────────────────────────────
@@ -381,8 +371,6 @@ private fun ThreeCardSection(
     isRevealed: Boolean,
     onReveal: () -> Unit
 ) {
-    val activity = androidx.activity.compose.LocalActivity.current
-    var showAdPrompt by remember { mutableStateOf(false) }
     var selectedCardDetails by remember { mutableStateOf<TarotCard?>(null) }
 
     Column(
@@ -425,7 +413,7 @@ private fun ThreeCardSection(
                     )
                     Spacer(Modifier.height(8.dp))
                     AnimatedMiniCardView(card = card, isRevealed = isRevealed, onClick = {
-                        if (!isRevealed) showAdPrompt = true
+                        if (!isRevealed) onReveal()
                         else selectedCardDetails = card
                     })
                 }
@@ -435,14 +423,14 @@ private fun ThreeCardSection(
         if (!isRevealed) {
             Spacer(Modifier.height(16.dp))
             Button(
-                onClick = { showAdPrompt = true },
+                onClick = onReveal,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary,
                     contentColor = MaterialTheme.colorScheme.onSecondary
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Text("✨ Kartları Aç (Video İzle)")
+                Text("✨ Kartları Aç")
             }
         } else {
             Spacer(Modifier.height(16.dp))
@@ -453,32 +441,6 @@ private fun ThreeCardSection(
                 textAlign = TextAlign.Center
             )
         }
-    }
-
-    if (showAdPrompt && activity != null) {
-        AlertDialog(
-            onDismissRequest = { showAdPrompt = false },
-            title = { Text("Evrenin Mesajı", color = GoldenStardust) },
-            text = { Text("Kartların derin anlamını öğrenmek için kısa bir video izleyerek bize destek olur musunuz?", color = MaterialTheme.colorScheme.onBackground) },
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            confirmButton = {
-                TextButton(onClick = {
-                    showAdPrompt = false
-                    com.gokcank.astroyorum.ads.AdManager.showRewardedAd(
-                        activity = activity,
-                        onUserEarnedReward = { onReveal() },
-                        onAdDismissedWithoutReward = { /* Ödül verilmedi */ }
-                    )
-                }) {
-                    Text("Videoyu İzle", color = AquaGlow)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showAdPrompt = false }) {
-                    Text("Vazgeç", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        )
     }
 
     // Seçilen kartın detaylarını gösteren Dialog

@@ -1,8 +1,8 @@
 # AstroYorum - Gizlilik Politikası (Privacy Policy)
 
-Son Güncelleme: 26 Eylül 2026
+Son Güncelleme: 6 Aralık 2026
 
-Hasan Gökcan Kahraman ("Geliştirici"), AstroYorum ("Uygulama") uygulamasını ücretsiz, reklam destekli bir uygulama olarak sunmaktadır. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılması amaçlanmıştır.
+Hasan Gökcan Kahraman ("Geliştirici"), AstroYorum ("Uygulama") uygulamasını ücretsiz ve reklamsız bir uygulama olarak sunmaktadır. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılması amaçlanmıştır.
 
 Bu sayfa, Uygulamamızı kullanan kişileri, kişisel bilgilerin toplanması, kullanılması ve ifşa edilmesiyle ilgili politikalarımız hakkında bilgilendirmek için kullanılmaktadır.
 
@@ -19,9 +19,8 @@ Bu bilgiler, uygulamayı kullanımınız sırasında sadece cihazınızın yerel
 
 ## 2. Üçüncü Taraf Hizmetleri ve Veri Toplama
 
-Uygulamamız, analitik analizler yapmak, reklam sunmak ve kararlı çalışmayı sürdürmek için üçüncü taraf kütüphaneler kullanmaktadır. Bu hizmetler, sizi tanımlamak için kullanılan bilgileri toplayabilir:
+Uygulamamız, analitik analizler yapmak ve kararlı çalışmayı sürdürmek için üçüncü taraf kütüphaneler kullanmaktadır. Bu hizmetler, sizi tanımlamak için kullanılan bilgileri toplayabilir:
 - **Google Play Hizmetleri (Google Play Services)**
-- **AdMob (Google)**: Uygulama içinde reklam göstermek amacıyla kullanılır. Google, ilgi alanlarına dayalı reklam sunmak için cihazınızın reklam kimliğini (Advertising ID) kullanabilir.
 - **Firebase Analytics & Crashlytics**: Uygulama içi ekran geçişlerini ve olası çökmeleri/hataları tespit ederek uygulamayı iyileştirmemize yardımcı olan anonim kullanım verilerini toplar.
 
 ## 3. Bildirimler ve İzinler

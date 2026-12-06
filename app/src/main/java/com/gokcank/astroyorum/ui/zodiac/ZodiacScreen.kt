@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gokcank.astroyorum.ads.BannerAdView
 import com.gokcank.astroyorum.data.ZodiacDatabase
 import com.gokcank.astroyorum.data.ZodiacSign
 import com.gokcank.astroyorum.theme.*
@@ -59,9 +58,6 @@ fun ZodiacScreen(
         ) {
             // ─── 12 Burç Izgara ─────────────────────────────────────────────
             item {
-                val activity = androidx.activity.compose.LocalActivity.current
-                var clickCount by remember { mutableIntStateOf(0) }
-
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -81,15 +77,7 @@ fun ZodiacScreen(
                                     modifier = Modifier.weight(1f),
                                     onClick = {
                                         if (sign.id != selectedSign.id) {
-                                            clickCount++
-                                            if (clickCount % 5 == 0 && activity != null) {
-                                                // Her 5 tıklamada 1 geçiş reklamı göster
-                                                com.gokcank.astroyorum.ads.AdManager.showInterstitialAd(activity) {
-                                                    selectedSign = sign
-                                                }
-                                            } else {
-                                                selectedSign = sign
-                                            }
+                                            selectedSign = sign
                                         }
                                     }
                                 )
@@ -222,14 +210,6 @@ fun ZodiacScreen(
                 }
             }
 
-            // ─── Banner reklam ───────────────────────────────────────────────
-            item {
-                BannerAdView(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp)
-                )
-            }
         }
     }
 }

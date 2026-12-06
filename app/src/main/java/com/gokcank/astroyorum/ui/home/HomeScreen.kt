@@ -17,7 +17,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gokcank.astroyorum.ads.BannerAdView
 import com.gokcank.astroyorum.data.*
 import com.gokcank.astroyorum.theme.*
 import com.gokcank.astroyorum.ui.components.*
@@ -53,11 +52,6 @@ fun HomeScreen(
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // ─── Banner Reklam (üst) ─────────────────────────────────────────
-            item {
-                BannerAdView(modifier = Modifier.fillMaxWidth())
-            }
-
             // ─── Üst Başlık ─────────────────────────────────────────────────
             item {
                 Box(

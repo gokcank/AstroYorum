@@ -14,7 +14,6 @@ kotlin = "2.3.20"
 androidxFragment = "1.8.1"
 nav3Core = "1.0.1"
 lifecycleViewmodelNav3 = "2.10.0"
-admob = "23.6.0"
 datastore = "1.1.2"
 coil = "3.1.0"
 supabase = "3.1.4"
@@ -48,7 +47,6 @@ androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runt
 androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "androidxFragment" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
 androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
-google-play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "admob" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }

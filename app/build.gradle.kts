@@ -15,13 +15,13 @@ if (localPropertiesFile.exists()) {
     localProperties.load(FileInputStream(localPropertiesFile))
 }
 
-val admobAppId = localProperties.getProperty("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
-val admobBannerId = localProperties.getProperty("ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/6300978111"
-val admobInterstitialId = localProperties.getProperty("ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
-val admobRewardedId = localProperties.getProperty("ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 val keystorePasswordStr = localProperties.getProperty("KEYSTORE_PASSWORD") ?: ""
 val keyPasswordStr = localProperties.getProperty("KEY_PASSWORD") ?: ""
-val hasSigningConfig = localPropertiesFile.exists() && keystorePasswordStr.isNotEmpty()
+val keystoreFile = rootProject.file("astroyorum.jks")
+val hasSigningConfig = localPropertiesFile.exists() &&
+    keystoreFile.exists() &&
+    keystorePasswordStr.isNotEmpty() &&
+    keyPasswordStr.isNotEmpty()
 val supabaseUrl = localProperties.getProperty("SUPABASE_URL") ?: ""
 val supabaseAnonKey = localProperties.getProperty("SUPABASE_ANON_KEY") ?: ""
 
@@ -35,10 +35,6 @@ android {
         versionCode = 8
         versionName = "1.1.3"
 
-        manifestPlaceholders["admobAppId"] = admobAppId
-        buildConfigField("String", "ADMOB_BANNER_ID", "\"${admobBannerId}\"")
-        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admobInterstitialId}\"")
-        buildConfigField("String", "ADMOB_REWARDED_ID", "\"${admobRewardedId}\"")
         buildConfigField("String", "SUPABASE_URL", "\"${supabaseUrl}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKey}\"")
     }
@@ -46,7 +42,7 @@ android {
     signingConfigs {
         if (hasSigningConfig) {
             create("release") {
-                storeFile = file("../astroyorum.jks")
+                storeFile = keystoreFile
                 storePassword = keystorePasswordStr
                 keyAlias = "astroyorum"
                 keyPassword = keyPasswordStr
@@ -62,8 +58,10 @@ android {
             ndk {
                 debugSymbolLevel = "FULL"
             }
-            if (hasSigningConfig) {
-                signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasSigningConfig) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
             }
         }
     }
@@ -128,9 +126,6 @@ dependencies {
   implementation(libs.androidx.navigation3.ui)
   implementation(libs.androidx.navigation3.runtime)
   implementation(libs.androidx.lifecycle.viewmodel.navigation3)
-
-  // AdMob
-  implementation(libs.google.play.services.ads)
 
   // DataStore (local prefs)
   implementation(libs.androidx.datastore.preferences)
