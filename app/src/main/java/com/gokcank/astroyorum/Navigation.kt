@@ -84,101 +84,95 @@ private fun AstroMainApp(
     val horoscopeUiState by horoscopeViewModel.uiState.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Ana içerik
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 64.dp)
-        ) {
-            when (currentTab) {
-                0 -> HomeScreen(
-                    userProfile = userProfile,
-                    horoscopeUiState = horoscopeUiState,
-                    onNavigateToZodiac = { currentTab = 1 },
-                    onNavigateToTarot = { currentTab = 2 },
-                    onNavigateToMoon = { currentTab = 3 },
-                    onNavigateToBirthChart = { backStack.add(BirthChartScreen) },
-                    onRetry = { horoscopeViewModel.fetchHoroscopes() }
-                )
-                1 -> ZodiacScreen(
-                    initialSignId = userProfile.zodiacSignId,
-                    horoscopeUiState = horoscopeUiState,
-                    onRetry = { horoscopeViewModel.fetchHoroscopes() }
-                )
-                2 -> TarotScreen()
-                3 -> MoonScreen(horoscopeUiState = horoscopeUiState)
-                4 -> ProfileScreen(
-                    userProfile = userProfile,
-                    onSaveProfile = onSaveProfile
-                )
-            }
-        }
-
-        // Alt navigasyon çubuğu
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(MaterialTheme.colorScheme.background.copy(0f), MaterialTheme.colorScheme.surface)
-                    )
-                )
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(
-                        topStart = 0.dp, topEnd = 0.dp,
-                        bottomStart = 0.dp, bottomEnd = 0.dp
-                    )
-                    .padding(vertical = 8.dp, horizontal = 4.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                navItems.forEach { (label, emoji, tabIndex) ->
-                    val isSelected = currentTab == tabIndex
-                    Column(
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            bottomBar = {
+                Surface(
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
                         modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { 
-                                currentTab = tabIndex 
-                                val tabName = when (tabIndex) {
-                                    0 -> "home"
-                                    1 -> "zodiac"
-                                    2 -> "tarot"
-                                    3 -> "moon"
-                                    4 -> "profile"
-                                    else -> "unknown"
-                                }
-                                com.gokcank.astroyorum.utils.AnalyticsHelper.logScreenView(tabName)
-                            }
-                            .padding(vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(vertical = 8.dp, horizontal = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
-                        if (isSelected) {
-                            Box(
+                        navItems.forEach { (label, emoji, tabIndex) ->
+                            val isSelected = currentTab == tabIndex
+                            Column(
                                 modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(GoldenStardust.copy(0.2f)),
-                                contentAlignment = Alignment.Center
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable {
+                                        currentTab = tabIndex
+                                        val tabName = when (tabIndex) {
+                                            0 -> "home"
+                                            1 -> "zodiac"
+                                            2 -> "tarot"
+                                            3 -> "moon"
+                                            4 -> "profile"
+                                            else -> "unknown"
+                                        }
+                                        com.gokcank.astroyorum.utils.AnalyticsHelper.logScreenView(tabName)
+                                    }
+                                    .padding(vertical = 6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
-                                Text(text = emoji, fontSize = 18.sp)
+                                if (isSelected) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(36.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(GoldenStardust.copy(0.2f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(text = emoji, fontSize = 18.sp)
+                                    }
+                                } else {
+                                    Text(text = emoji, fontSize = 18.sp)
+                                }
+                                Text(
+                                    text = label,
+                                    fontSize = 10.sp,
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                    textAlign = TextAlign.Center
+                                )
                             }
-                        } else {
-                            Text(text = emoji, fontSize = 18.sp)
                         }
-                        Text(
-                            text = label,
-                            fontSize = 10.sp,
-                            color = if (isSelected) GoldenStardust else MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            textAlign = TextAlign.Center
-                        )
                     }
+                }
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(bottom = innerPadding.calculateBottomPadding())
+            ) {
+                when (currentTab) {
+                    0 -> HomeScreen(
+                        userProfile = userProfile,
+                        horoscopeUiState = horoscopeUiState,
+                        onNavigateToZodiac = { currentTab = 1 },
+                        onNavigateToTarot = { currentTab = 2 },
+                        onNavigateToMoon = { currentTab = 3 },
+                        onNavigateToBirthChart = { backStack.add(BirthChartScreen) },
+                        onRetry = { horoscopeViewModel.fetchHoroscopes() }
+                    )
+                    1 -> ZodiacScreen(
+                        initialSignId = userProfile.zodiacSignId,
+                        horoscopeUiState = horoscopeUiState,
+                        onRetry = { horoscopeViewModel.fetchHoroscopes() }
+                    )
+                    2 -> TarotScreen()
+                    3 -> MoonScreen(horoscopeUiState = horoscopeUiState)
+                    4 -> ProfileScreen(
+                        userProfile = userProfile,
+                        onSaveProfile = onSaveProfile
+                    )
                 }
             }
         }
@@ -190,7 +184,15 @@ private fun AstroMainApp(
             entryProvider = entryProvider {
                 entry<HomeTab> { /* Ana tab navigasyonu yukarıda */ }
                 entry<BirthChartScreen> {
-                    BirthChartScreen(userProfile = userProfile)
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        BirthChartScreen(
+                            userProfile = userProfile,
+                            onBack = { backStack.removeLastOrNull() }
+                        )
+                    }
                 }
             }
         )
@@ -223,12 +225,4 @@ private fun AstroMainApp(
         )
     }
 }
-
-// Border extension for selective sides
-private fun Modifier.border(
-    topStart: androidx.compose.ui.unit.Dp,
-    topEnd: androidx.compose.ui.unit.Dp,
-    bottomStart: androidx.compose.ui.unit.Dp,
-    bottomEnd: androidx.compose.ui.unit.Dp
-) = this
 

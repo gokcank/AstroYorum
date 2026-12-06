@@ -35,7 +35,8 @@ import androidx.compose.material3.MaterialTheme
 @Composable
 fun BirthChartScreen(
     userProfile: UserProfile,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onBack: () -> Unit = {}
 ) {
     // Basit doğum haritası hesaplama (gerçek uygulamada Swiss Ephemeris kullanılır)
     val chartData = remember(userProfile) { calculateSimpleChart(userProfile) }
@@ -43,8 +44,9 @@ fun BirthChartScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(bottom = 80.dp),
+            .background(MaterialTheme.colorScheme.background)
+            .navigationBarsPadding(),
+        contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
@@ -52,13 +54,27 @@ fun BirthChartScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background)))
-                    .padding(20.dp)
+                    .statusBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 16.dp)
             ) {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
+                        onClick = onBack,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    ) {
+                        Text(
+                            text = "← Geri",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                     Text(
                         text = "🔯 Doğum Haritası",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = AstroLavender,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
@@ -222,7 +238,7 @@ private fun NatalChartCanvas(chartData: BirthChartData) {
             .clip(CircleShape)
             .background(
                 Brush.radialGradient(
-                    listOf(NebulaPurple.copy(0.2f), MaterialTheme.colorScheme.background, Color(0xFF0A0515))
+                    listOf(NebulaPurple.copy(0.2f), MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.surfaceVariant)
                 )
             )
             .border(2.dp, GoldenStardust.copy(0.4f), CircleShape),

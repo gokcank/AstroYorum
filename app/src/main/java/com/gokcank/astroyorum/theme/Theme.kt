@@ -9,15 +9,15 @@ import androidx.compose.ui.graphics.Color
 
 // Holografik aydınlık tema
 private val AstroLightColorScheme = lightColorScheme(
-    primary = GoldenStardust,
+    primary = Color(0xFFA67C00),
     onPrimary = AstroBackground,
     primaryContainer = GoldenDim,
-    onPrimaryContainer = GoldenStardust,
+    onPrimaryContainer = Color(0xFF5C4300),
 
     secondary = NebulaPurple,
-    onSecondary = AstroDark,
+    onSecondary = AstroDarkText,
     secondaryContainer = AstroCard,
-    onSecondaryContainer = AstroLavender,
+    onSecondaryContainer = Color(0xFF5A189A),
 
     tertiary = AquaGlow,
     onTertiary = AstroBackground,

@@ -42,7 +42,7 @@ fun ProfileScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(bottom = 80.dp),
+        contentPadding = PaddingValues(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // ─── Başlık ──────────────────────────────────────────────────────
@@ -53,6 +53,7 @@ fun ProfileScreen(
                     .background(
                         Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background))
                     )
+                    .statusBarsPadding()
                     .padding(20.dp)
             ) {
                 Text(
@@ -528,8 +529,8 @@ private fun EditProfileDialog(
                     ))
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GoldenStardust,
-                    contentColor = MaterialTheme.colorScheme.background
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) { Text("Kaydet") }
         },

@@ -44,10 +44,11 @@ fun HomeScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 80.dp),
+            contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // ─── Banner Reklam (üst) ─────────────────────────────────────────
@@ -286,7 +287,8 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                     gradientColors = listOf(
-                        Color(0xFF0D1B2A), AquaGlow.copy(0.1f)
+                        MaterialTheme.colorScheme.surfaceVariant,
+                        AquaGlow.copy(0.14f)
                     )
                 ) {
                     Row(
@@ -331,7 +333,8 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                     gradientColors = listOf(
-                        Color(0xFF1A0A2E), NebulaPurple.copy(0.3f)
+                        MaterialTheme.colorScheme.surfaceVariant,
+                        NebulaPurple.copy(0.2f)
                     )
                 ) {
                     Row(
@@ -356,7 +359,7 @@ fun HomeScreen(
                             Text(
                                 text = "Günün Kartı",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = AstroLavender
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                             Text(
                                 text = dailyCard.name,
@@ -382,7 +385,7 @@ fun HomeScreen(
                         onClick = onNavigateToTarot,
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = AstroLavender
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                         ),
                         border = androidx.compose.foundation.BorderStroke(1.dp, NebulaPurple),
                         shape = RoundedCornerShape(10.dp)

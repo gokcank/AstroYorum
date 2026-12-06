@@ -52,12 +52,12 @@ fun MoonScreen(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF060D1F), MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.surface)
+                    listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background)
                 )
             )
     ) {
         LazyColumn(
-            contentPadding = PaddingValues(bottom = 80.dp),
+            contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // ─── Başlık ─────────────────────────────────────────────────────
@@ -67,9 +67,10 @@ fun MoonScreen(
                         .fillMaxWidth()
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color(0xFF060D1F), MaterialTheme.colorScheme.background)
+                                listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background)
                             )
                         )
+                        .statusBarsPadding()
                         .padding(20.dp)
                 ) {
                     Column {
@@ -99,7 +100,7 @@ fun MoonScreen(
                             Brush.radialGradient(
                                 listOf(
                                     AquaGlow.copy(0.15f),
-                                    Color(0xFF0A1628),
+                                    MaterialTheme.colorScheme.surfaceVariant,
                                     MaterialTheme.colorScheme.background
                                 )
                             )
@@ -210,7 +211,7 @@ fun MoonScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 6.dp),
-                            gradientColors = listOf(MaterialTheme.colorScheme.surfaceVariant, Color(0xFF0A1628))
+                            gradientColors = listOf(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.surface)
                         ) {
                             Text(
                                 text = emoji,

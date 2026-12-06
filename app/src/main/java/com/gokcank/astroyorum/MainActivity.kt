@@ -1,9 +1,12 @@
 package com.gokcank.astroyorum
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,6 +36,25 @@ class MainActivity : ComponentActivity() {
       val repository = remember { UserPreferencesRepository(this) }
       val themePref by repository.themePreference.collectAsState(initial = 0)
       val appConfigRepository = remember { com.gokcank.astroyorum.data.AppConfigRepository(this) }
+      val systemDark = isSystemInDarkTheme()
+      val useDarkTheme = when (themePref) {
+          1 -> false
+          2 -> true
+          else -> systemDark
+      }
+
+      androidx.compose.runtime.LaunchedEffect(useDarkTheme) {
+          enableEdgeToEdge(
+              statusBarStyle = SystemBarStyle.auto(
+                  AndroidColor.TRANSPARENT,
+                  AndroidColor.TRANSPARENT
+              ) { useDarkTheme },
+              navigationBarStyle = SystemBarStyle.auto(
+                  AndroidColor.argb(0xE6, 0xFF, 0xFF, 0xFF),
+                  AndroidColor.argb(0x80, 0x1B, 0x1B, 0x1B)
+              ) { useDarkTheme }
+          )
+      }
 
       androidx.compose.runtime.LaunchedEffect(Unit) {
           appConfigRepository.fetchRemoteConfig()

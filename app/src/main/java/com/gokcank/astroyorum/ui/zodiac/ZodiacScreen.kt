@@ -42,18 +42,19 @@ fun ZodiacScreen(
                 .background(
                     Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background))
                 )
+                .statusBarsPadding()
                 .padding(20.dp)
         ) {
             Text(
                 text = "⭐ Burçlar",
                 style = MaterialTheme.typography.headlineMedium,
-                color = GoldenStardust,
+                color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
         }
 
         LazyColumn(
-            contentPadding = PaddingValues(bottom = 80.dp),
+            contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(0.dp)
         ) {
             // ─── 12 Burç Izgara ─────────────────────────────────────────────

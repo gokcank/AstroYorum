@@ -58,18 +58,22 @@ fun OnboardingScreen(
             fontSize = 14.sp,
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 60.dp),
+                .statusBarsPadding()
+                .padding(top = 16.dp),
             letterSpacing = 8.sp
         )
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
                 .padding(horizontal = 24.dp)
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(80.dp))
+            Spacer(Modifier.height(48.dp))
 
             // Logo / Başlık
             Text(
@@ -170,8 +174,8 @@ fun OnboardingScreen(
                     },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = GoldenStardust,
-                        contentColor = MaterialTheme.colorScheme.background
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     ),
                     shape = RoundedCornerShape(12.dp)
                 ) {

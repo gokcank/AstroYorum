@@ -47,15 +47,16 @@ fun TarotScreen(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    Brush.verticalGradient(listOf(Color(0xFF1A0A2E), MaterialTheme.colorScheme.background))
+                    Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background))
                 )
+                .statusBarsPadding()
                 .padding(20.dp)
         ) {
             Column {
                 Text(
                     text = "🃏 Tarot",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = AstroLavender,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
@@ -67,7 +68,7 @@ fun TarotScreen(modifier: Modifier = Modifier) {
         }
 
         LazyColumn(
-            contentPadding = PaddingValues(bottom = 80.dp),
+            contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // ─── Mod seçici ────────────────────────────────────────────────
@@ -137,7 +138,7 @@ fun TarotScreen(modifier: Modifier = Modifier) {
                     Text(
                         text = "🔮 Tarot Hakkında",
                         style = MaterialTheme.typography.titleMedium,
-                        color = AstroLavender,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(8.dp))
@@ -174,7 +175,7 @@ private fun ModeChip(
         Text(
             text = text,
             style = MaterialTheme.typography.labelMedium,
-            color = if (isSelected) AstroLavender else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
             textAlign = TextAlign.Center
         )
@@ -428,8 +429,8 @@ private fun ThreeCardSection(
             Button(
                 onClick = { showAdPrompt = true },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = NebulaPurple,
-                    contentColor = MaterialTheme.colorScheme.onBackground
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
