@@ -14,5 +14,4 @@ import kotlinx.serialization.Serializable
 // Alt ekranlar
 @Serializable data class ZodiacDetail(val signId: Int) : NavKey
 @Serializable data object BirthChartScreen : NavKey
-@Serializable data object CompatibilityScreen : NavKey
 @Serializable data object OnboardingScreen : NavKey

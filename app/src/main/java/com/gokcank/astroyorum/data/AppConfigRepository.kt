@@ -12,6 +12,11 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
+data class AppConfig(
+    val maintenanceMode: Boolean = false,
+    val welcomeMessage: String = ""
+)
+
 @Serializable
 data class AppConfigRow(
     val key: String,
@@ -22,70 +27,78 @@ data class AppConfigRow(
 class AppConfigRepository(private val context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("app_config_prefs", Context.MODE_PRIVATE)
 
-    // Analytics & Remote Config için kullanılacak Supabase istemcisi
-    private val supabase = createSupabaseClient(
-        supabaseUrl = BuildConfig.SUPABASE_URL,
-        supabaseKey = BuildConfig.SUPABASE_ANON_KEY
-    ) {
-        install(Postgrest)
+    private val hasSupabaseConfig: Boolean
+        get() = BuildConfig.SUPABASE_URL.isNotBlank() && BuildConfig.SUPABASE_ANON_KEY.isNotBlank()
+
+    private val supabase by lazy {
+        createSupabaseClient(
+            supabaseUrl = BuildConfig.SUPABASE_URL,
+            supabaseKey = BuildConfig.SUPABASE_ANON_KEY
+        ) {
+            install(Postgrest)
+        }
     }
 
-    suspend fun fetchRemoteConfig(): Map<String, Any> {
+    fun getCachedConfig(): AppConfig = AppConfig(
+        maintenanceMode = prefs.getBoolean("maintenance_mode", false),
+        welcomeMessage = prefs.getString("welcome_message", "") ?: ""
+    )
+
+    suspend fun fetchRemoteConfig(forceRefresh: Boolean = false): AppConfig {
+        val cached = getCachedConfig()
+        if (!hasSupabaseConfig) return cached
+
         val lastFetchTime = prefs.getLong("last_fetch_time", 0L)
         val currentTime = System.currentTimeMillis()
-        val twentyFourHoursInMillis = 24 * 60 * 60 * 1000L
+        val cacheDurationMs = 60 * 60 * 1000L // 1 saat
 
-        // Cache geçerliyse (24 saat dolmamışsa) lokalden döndür
-        if (currentTime - lastFetchTime < twentyFourHoursInMillis) {
+        // Bakım modundayken önbelleğe takılmamak için daima sunucudan taze kontrol et
+        if (!forceRefresh && !cached.maintenanceMode && currentTime - lastFetchTime < cacheDurationMs) {
             if (BuildConfig.DEBUG) {
                 Log.d("AppConfigRepository", "Cache geçerli, lokalden okunuyor.")
             }
-            val maintenanceMode = prefs.getBoolean("maintenance_mode", false)
-            val welcomeMessage = prefs.getString("welcome_message", "") ?: ""
-            return mapOf(
-                "maintenance_mode" to maintenanceMode,
-                "welcome_message" to welcomeMessage
-            )
+            return cached
         }
 
-        // Cache yoksa veya süresi dolmuşsa Supabase'den çek
+        // Cache yoksa, süresi dolmuşsa veya zorunlu yenileme istendiyse Supabase'den çek
         return try {
             val rows = supabase.from("app_config")
                 .select()
                 .decodeList<AppConfigRow>()
-            
-            val configMap = mutableMapOf<String, Any>()
+
+            var maintenanceMode = false
+            var welcomeMessage = ""
             rows.forEach { row ->
                 val primitive = row.value.jsonPrimitive
-                if (primitive.isString) {
-                    configMap[row.key] = primitive.content
-                } else if (primitive.booleanOrNull != null) {
-                    configMap[row.key] = primitive.booleanOrNull!!
+                when (row.key) {
+                    "maintenance_mode" -> {
+                        maintenanceMode = primitive.booleanOrNull
+                            ?: primitive.content.equals("true", ignoreCase = true)
+                    }
+                    "welcome_message" -> {
+                        if (primitive.isString) {
+                            welcomeMessage = primitive.content
+                        }
+                    }
                 }
             }
-            
+
             // Cache'e yaz
             prefs.edit().apply {
                 putLong("last_fetch_time", currentTime)
-                putBoolean("maintenance_mode", configMap["maintenance_mode"] as? Boolean ?: false)
-                putString("welcome_message", configMap["welcome_message"] as? String ?: "")
+                putBoolean("maintenance_mode", maintenanceMode)
+                putString("welcome_message", welcomeMessage)
                 apply()
             }
 
+            val result = AppConfig(maintenanceMode = maintenanceMode, welcomeMessage = welcomeMessage)
             if (BuildConfig.DEBUG) {
-                Log.d("AppConfigRepository", "Remote Config Supabase'den başarıyla çekildi ve önbelleğe alındı: $configMap")
+                Log.d("AppConfigRepository", "Remote Config Supabase'den çekildi: $result")
             }
-            configMap
+            result
         } catch (e: Exception) {
             Log.e("AppConfigRepository", "Remote Config çekilirken hata oluştu", e)
-            
-            // Hata olursa yine de elimizdeki eski cache'i dönelim (Fallback)
-            val maintenanceMode = prefs.getBoolean("maintenance_mode", false)
-            val welcomeMessage = prefs.getString("welcome_message", "") ?: ""
-            mapOf(
-                "maintenance_mode" to maintenanceMode,
-                "welcome_message" to welcomeMessage
-            )
+            cached
         }
     }
 }

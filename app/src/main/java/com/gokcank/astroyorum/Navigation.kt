@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.gokcank.astroyorum.data.AppConfig
 import com.gokcank.astroyorum.data.UserPreferencesRepository
 import com.gokcank.astroyorum.data.UserProfile
 import com.gokcank.astroyorum.theme.*
@@ -35,7 +36,10 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 
 @Composable
-fun MainNavigation() {
+fun MainNavigation(
+    appConfig: AppConfig = AppConfig(),
+    onRefreshConfig: () -> Unit = {}
+) {
     val context = LocalContext.current
     val repo = remember { UserPreferencesRepository(context) }
     val scope = rememberCoroutineScope()
@@ -48,6 +52,11 @@ fun MainNavigation() {
         SplashScreen(
             onSplashFinished = { showSplash = false }
         )
+    } else if (appConfig.maintenanceMode) {
+        MaintenanceScreen(
+            message = appConfig.welcomeMessage,
+            onRetry = onRefreshConfig
+        )
     } else if (!isOnboardingDone) {
         OnboardingScreen(
             onComplete = { profile ->
@@ -57,6 +66,7 @@ fun MainNavigation() {
     } else {
         AstroMainApp(
             userProfile = userProfile,
+            welcomeMessage = appConfig.welcomeMessage,
             onSaveProfile = { profile ->
                 scope.launch { repo.saveProfile(profile) }
             }
@@ -65,8 +75,53 @@ fun MainNavigation() {
 }
 
 @Composable
+private fun MaintenanceScreen(
+    message: String,
+    onRetry: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.background))
+            )
+            .systemBarsPadding()
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text(text = "🔮", fontSize = 56.sp)
+            Text(
+                text = "Bakım Çalışması",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = message.ifBlank { "Yıldızları güncelliyoruz. Lütfen kısa süre sonra tekrar deneyin." },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            OutlinedButton(
+                onClick = onRetry,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary)
+            ) {
+                Text("Tekrar Kontrol Et 🔄")
+            }
+        }
+    }
+}
+
+@Composable
 private fun AstroMainApp(
     userProfile: UserProfile,
+    welcomeMessage: String = "",
     onSaveProfile: (UserProfile) -> Unit,
     horoscopeViewModel: com.gokcank.astroyorum.ui.main.HoroscopeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 ) {
@@ -160,6 +215,7 @@ private fun AstroMainApp(
                         onNavigateToTarot = { currentTab = 2 },
                         onNavigateToMoon = { currentTab = 3 },
                         onNavigateToBirthChart = { backStack.add(BirthChartScreen) },
+                        welcomeMessage = welcomeMessage,
                         onRetry = { horoscopeViewModel.fetchHoroscopes() }
                     )
                     1 -> ZodiacScreen(

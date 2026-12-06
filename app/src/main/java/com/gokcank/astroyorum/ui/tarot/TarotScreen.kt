@@ -33,6 +33,14 @@ fun TarotScreen(modifier: Modifier = Modifier) {
     var selectedMode by remember { mutableIntStateOf(0) } // 0=Günlük, 1=3 Kart
     var isRevealed by remember { mutableStateOf(false) }
     var isFlipping by remember { mutableStateOf(false) }
+    val activity = androidx.activity.compose.LocalActivity.current
+
+    LaunchedEffect(isRevealed) {
+        if (isRevealed) {
+            kotlinx.coroutines.delay(1500)
+            com.gokcank.astroyorum.utils.ReviewHelper.requestReviewIfEligible(activity)
+        }
+    }
 
     val dailyCard = remember { TarotDatabase.getDailyCard() }
     val threeCards = remember { TarotDatabase.getThreeCardSpread() }

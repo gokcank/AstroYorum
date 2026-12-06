@@ -12,10 +12,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.gokcank.astroyorum.theme.AstroYorumTheme
 import com.gokcank.astroyorum.data.UserPreferencesRepository
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,6 +40,8 @@ class MainActivity : ComponentActivity() {
       val repository = remember { UserPreferencesRepository(this) }
       val themePref by repository.themePreference.collectAsState(initial = 0)
       val appConfigRepository = remember { com.gokcank.astroyorum.data.AppConfigRepository(this) }
+      var appConfig by remember { mutableStateOf(appConfigRepository.getCachedConfig()) }
+      val scope = rememberCoroutineScope()
       val systemDark = isSystemInDarkTheme()
       val useDarkTheme = when (themePref) {
           1 -> false
@@ -57,7 +63,7 @@ class MainActivity : ComponentActivity() {
       }
 
       androidx.compose.runtime.LaunchedEffect(Unit) {
-          appConfigRepository.fetchRemoteConfig()
+          appConfig = appConfigRepository.fetchRemoteConfig()
           
           if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
               if (androidx.core.content.ContextCompat.checkSelfPermission(
@@ -76,7 +82,14 @@ class MainActivity : ComponentActivity() {
 
       AstroYorumTheme(themePref = themePref) { 
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { 
-          MainNavigation() 
+          MainNavigation(
+              appConfig = appConfig,
+              onRefreshConfig = {
+                  scope.launch {
+                      appConfig = appConfigRepository.fetchRemoteConfig(forceRefresh = true)
+                  }
+              }
+          ) 
         } 
       }
     }

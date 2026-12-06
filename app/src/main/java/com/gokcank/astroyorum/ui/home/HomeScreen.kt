@@ -1,6 +1,7 @@
 package com.gokcank.astroyorum.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,6 +32,7 @@ fun HomeScreen(
     onNavigateToMoon: () -> Unit,
     onNavigateToBirthChart: () -> Unit,
     modifier: Modifier = Modifier,
+    welcomeMessage: String = "",
     onRetry: () -> Unit = {}
 ) {
     val sign = ZodiacDatabase.getById(userProfile.zodiacSignId)
@@ -82,6 +84,27 @@ fun HomeScreen(
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
+            if (welcomeMessage.isNotBlank()) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(GoldenStardust.copy(alpha = 0.12f))
+                            .border(1.dp, GoldenStardust.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) {
+                        Text(
+                            text = "✨ $welcomeMessage",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontWeight = FontWeight.Medium
                         )
                     }
                 }
@@ -245,7 +268,7 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         QuickAccessCard(
-                            emoji = "🔯", title = "Doğum\nHaritası",
+                            emoji = "🔯", title = "Doğum Haritası",
                             gradient = listOf(NebulaPurple.copy(0.4f), AstralViolet.copy(0.2f)),
                             modifier = Modifier.weight(1f),
                             onClick = {
@@ -254,15 +277,7 @@ fun HomeScreen(
                             }
                         )
                         QuickAccessCard(
-                            emoji = "💕", title = "Uyum\nAnalizi",
-                            gradient = listOf(RoseQuartz.copy(0.3f), NebulaPurple.copy(0.2f)),
-                            modifier = Modifier.weight(1f),
-                            onClick = {
-                                com.gokcank.astroyorum.utils.AnalyticsHelper.logFeatureUsage("feature_compatibility")
-                            }
-                        )
-                        QuickAccessCard(
-                            emoji = "🌙", title = "Ay\nTakvimi",
+                            emoji = "🌙", title = "Ay Takvimi",
                             gradient = listOf(AquaGlow.copy(0.3f), MaterialTheme.colorScheme.surfaceVariant),
                             modifier = Modifier.weight(1f),
                             onClick = {
@@ -432,7 +447,7 @@ private fun QuickAccessCard(
 ) {
     Box(
         modifier = modifier
-            .aspectRatio(1f)
+            .height(108.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(Brush.verticalGradient(gradient))
             .clickable { onClick() }
