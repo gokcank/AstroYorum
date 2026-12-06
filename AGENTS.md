@@ -35,6 +35,7 @@ moon phase; backend on Supabase (Postgres + Edge Functions) with Groq-hosted mod
 - Notifications need the Android 13+ runtime permission (`POST_NOTIFICATIONS`).
 - Use `MaterialTheme.colorScheme` tokens for text and icons (no fixed black/white); use Material 3 only, no Material 2.
 - `androidx.fragment` is pinned in `gradle/libs.versions.toml` to silence a Play Console advisory; keep the direct dependency.
+- Git push (project exception, set by user 2026-12-06): agents are permanently authorized to push verified commits in this repo without asking each time (still never push secrets or include AI attribution).
 
 ## Status (as of 2026-11-07)
 - Project status: **paused** (set 2026-11-18; source of truth: the brain page).
