@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.Intent
 import android.net.Uri
+import com.gokcank.astroyorum.BuildConfig
 import com.gokcank.astroyorum.data.UserProfile
 import com.gokcank.astroyorum.data.ZodiacDatabase
 import com.gokcank.astroyorum.data.calculateZodiacId
@@ -276,7 +277,7 @@ fun ProfileScreen(
                 Spacer(Modifier.height(12.dp))
 
                 listOf(
-                    "🌟 AstroYorum v1.1.3",
+                    "🌟 AstroYorum v${BuildConfig.VERSION_NAME}",
                     "👨‍💻 Geliştirici: gokcank",
                     "🔮 Günlük burç yorumları",
                     "🃏 Tarot fal modülü",

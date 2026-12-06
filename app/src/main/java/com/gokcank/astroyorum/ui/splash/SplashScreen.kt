@@ -13,6 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.gokcank.astroyorum.BuildConfig
 import com.gokcank.astroyorum.theme.GoldenStardust
 import kotlinx.coroutines.delay
 
@@ -61,7 +62,7 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
             )
             
             Text(
-                text = "v1.1.3",
+                text = "v${BuildConfig.VERSION_NAME}",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alphaAnim),
                 modifier = Modifier.padding(top = 4.dp)
