@@ -6,27 +6,30 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.gokcank.astroyorum.MainActivity
 import com.gokcank.astroyorum.R
+import com.gokcank.astroyorum.scheduler.NotificationScheduler
 
 class HoroscopeNotificationReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        val scheduler = NotificationScheduler()
+        // Always chain tomorrow's 09:00-09:30 window since setWindow is one-shot.
+        scheduler.scheduleDailyHoroscopeNotification(context, forceNextDay = true)
+
+        if (!NotificationScheduler.hasNotificationPermission(context)) return
+
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channelId = "daily_horoscope_channel"
 
-        // Create the NotificationChannel, but only on API 26+
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "Günlük Burç Yorumları"
-            val descriptionText = "Her sabah günlük burç yorumunuzu hatırlatır"
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val channel = NotificationChannel(channelId, name, importance).apply {
-                description = descriptionText
-            }
-            notificationManager.createNotificationChannel(channel)
+        val name = "Günlük Burç Yorumları"
+        val descriptionText = "Her sabah günlük burç yorumunuzu hatırlatır"
+        val importance = NotificationManager.IMPORTANCE_DEFAULT
+        val channel = NotificationChannel(channelId, name, importance).apply {
+            description = descriptionText
         }
+        notificationManager.createNotificationChannel(channel)
 
         // Create an explicit intent for an Activity in your app
         val resultIntent = Intent(context, MainActivity::class.java).apply {
