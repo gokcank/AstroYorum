@@ -4,6 +4,28 @@ All notable changes, patches, and new features in the AstroYorum project will be
 
 *(AstroYorum projesindeki tüm önemli değişiklikler, yamalar ve yeni özellikler bu dosyada belgelenmektedir.)*
 
+## [v1.1.4] - 2026-12-06
+
+### 🇬🇧 English
+#### ✨ Experience, Privacy & Stability
+- **Ad-Free Transition:** Removed Google AdMob SDK and stripped all Advertising ID (`AD_ID` / `ACCESS_ADSERVICES_AD_ID`) permissions from the merged manifest; updated Privacy Policy and docs.
+- **UI, Theme & Navigation Polish:** Added edge-to-edge system bar handling, fixed light theme text contrast across screens, fixed Birth Chart back navigation, removed stale cards, wired remote maintenance/welcome config, and integrated Google Play In-App Review.
+- **Reliable Morning Reminders:** Replaced `SCHEDULE_EXACT_ALARM` dependency with a 30-minute morning window (`09:00–09:30`) and automatic rescheduling across notifications, device reboots, and app updates.
+- **Backend & Cron Resilience:** Added the missing remote config SQL migration, upgraded the horoscope generator Edge Function (retry logic, 16K completion token ceiling, 12-sign validation, duplicate-day skip), fixed client Edge Function headers/timeouts, and increased Supabase cron HTTP timeouts to 60s with a `00:15` retry backup.
+- **Test & Build Hygiene:** Expanded unit and instrumented test coverage, added a debug-signing fallback for release builds, and fixed ProGuard rules.
+- **Version Bump:** Promoted application version to `v1.1.4` (`versionCode 9`).
+
+### 🇹🇷 Türkçe
+#### ✨ Deneyim, Gizlilik ve Kararlılık
+- **Reklamsız Dönem:** Google AdMob SDK'sı ve reklam kimliği (`AD_ID`) izinleri uygulamadan tamamen kaldırıldı; gizlilik politikası ve dokümanlar güncellendi.
+- **Arayüz ve Tema İyileştirmeleri:** Uçtan uca (edge-to-edge) sistem çubuğu uyumu sağlandı, aydınlık tema metin kontrastı sorunları ve Doğum Haritası geri dönüşü düzeltildi, uzaktan bakım/karşılama mesajı ve Google Play uygulama içi puanlama entegre edildi.
+- **Güvenilir Sabah Bildirimleri:** Hassas alarm izni gerektirmeden `09:00–09:30` penceresinde çalışan, tetiklendikten sonra ve cihaz yeniden başlatıldığında otomatik yenilenen bildirim akışı eklendi.
+- **Sunucu ve Zamanlayıcı Dayanıklılığı:** Eksik yapılandırma veritabanı şema dosyası eklendi; burç üretim fonksiyonu tekrar deneme, geniş yanıt limiti, 12 burç kontrolü ve aynı gün tekrarını atlama özellikleriyle güncellendi; gece cron zaman aşımı 60 saniyeye çıkarılıp `00:15` yedek kontrol görevi eklendi.
+- **Test ve Derleme Temizliği:** Birim ve emülatör testleri genişletildi, imza anahtarı olmadığında release derlemesi için debug imza yedeği eklendi ve ProGuard paket kuralları düzeltildi.
+- **Sürüm Güncellemesi:** Uygulama sürümü `v1.1.4` (`versionCode 9`) seviyesine yükseltildi.
+
+---
+
 ## [v1.1.3] - 2026-09-26
 
 ### 🇬🇧 English

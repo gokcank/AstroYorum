@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/GPT_OSS_120B-0466C8?style=for-the-badge&logo=openai&logoColor=white" alt="GPT OSS 120B" />
   <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge&logo=groq&logoColor=white" alt="Groq" />
   <img src="https://img.shields.io/github/license/gokcank/AstroYorum?style=for-the-badge" alt="License" />
-  <img src="https://img.shields.io/badge/Version-v1.1.3-blue?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-v1.1.4-blue?style=for-the-badge" alt="Version" />
   <a href="https://github.com/gokcank/AstroYorum/actions/workflows/android-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/gokcank/AstroYorum/android-ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build Status" /></a>
 </p>
 
@@ -27,33 +27,32 @@ For a detailed list of all new features, improvements, and bug fixes, please see
 - **Daily Horoscopes**: Get personalized daily horoscopes for all 12 zodiac signs, dynamically generated every midnight by GPT OSS 120B AI.
 - **Tarot Readings**: A beautifully animated 3-card spread (Past, Present, Future) to help you find answers and balance in your life.
 - **Moon Phases**: Real-time tracking of the current moon phase, illumination percentage, and related astrological energies.
-- **AdMob Integration**: Fully integrated with Google AdMob for Banner, Interstitial, and Rewarded ads.
+- **Ad-Free Experience**: Clean, uninterrupted user experience without advertisements or advertising ID tracking.
 
 ## 🛠️ Technology Stack
 
 - **UI & Layout**: Kotlin & Jetpack Compose (Material 3)
 - **Architecture**: MVVM (Model-View-ViewModel)
 - **Backend & AI**: Supabase (PostgreSQL Database, Edge Functions), Groq API (GPT OSS 120B)
-- **Monetization**: Google Mobile Ads SDK (AdMob)
 - **Image Loading**: Coil
 - **Local Storage**: DataStore (Preferences)
-- **Navigation**: Jetpack Navigation Compose
+- **Navigation**: Jetpack Navigation 3
 
 ## 🔐 Security
 
-All sensitive credentials such as `Keystore Passwords`, `Supabase Keys` and `AdMob API Keys` are completely isolated from the repository using `local.properties` and injected dynamically into `BuildConfig` during the build process, ensuring maximum repository security. Groq API keys are also secured via Supabase environment configurations.
+All sensitive credentials such as `Keystore Passwords` and `Supabase Keys` are completely isolated from the repository using `local.properties` and injected dynamically into `BuildConfig` during the build process, ensuring maximum repository security. Groq API keys are also secured via Supabase environment configurations.
 
 ## 💡 Open Source Template & Setup
 
 This repository serves as a **ready-to-use template** for an AI-powered Android application. 
-Because all sensitive credentials (like Supabase API keys and AdMob keys in `local.properties`) are excluded from this repository for security reasons, the app will not compile or run out-of-the-box. 
+Because all sensitive credentials (like Supabase API keys and `google-services.json`) are excluded from this repository for security reasons, the app requires your own configuration files to run. 
 
 If you want to use this boilerplate to build your own app, you must:
 1. Connect the app to your own Supabase project and add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to your `local.properties` file.
 2. Set up Supabase Edge Functions with your own Groq API key.
-3. Add your own AdMob App ID and Unit IDs to your `local.properties` file.
+3. Add your own Firebase `app/google-services.json` (or disable the Firebase plugins).
 
-*(Bu repo, şifreler ve API anahtarları gizlendiği için doğrudan çalıştırılamaz. Kendi projenizde kullanmak isterseniz kendi Supabase, Groq ve AdMob hesaplarınızı bağlamanız gerekmektedir.)*
+*(Bu repo, şifreler ve API anahtarları gizlendiği için ek yapılandırma olmadan bağlanamaz. Kendi projenizde kullanmak isterseniz kendi Supabase, Groq ve Firebase hesaplarınızı bağlamanız gerekmektedir.)*
 
 ## 📄 License
 
