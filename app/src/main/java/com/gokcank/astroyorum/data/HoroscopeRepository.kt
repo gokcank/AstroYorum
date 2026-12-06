@@ -29,14 +29,20 @@ data class SupabaseHoroscopeRow(
 )
 
 class HoroscopeRepository {
-    private val supabase = createSupabaseClient(
-        supabaseUrl = BuildConfig.SUPABASE_URL,
-        supabaseKey = BuildConfig.SUPABASE_ANON_KEY
-    ) {
-        install(Postgrest)
+    private val hasSupabaseConfig: Boolean
+        get() = BuildConfig.SUPABASE_URL.isNotBlank() && BuildConfig.SUPABASE_ANON_KEY.isNotBlank()
+
+    private val supabase by lazy {
+        createSupabaseClient(
+            supabaseUrl = BuildConfig.SUPABASE_URL,
+            supabaseKey = BuildConfig.SUPABASE_ANON_KEY
+        ) {
+            install(Postgrest)
+        }
     }
 
     suspend fun getDailyAstroData(): DailyAstroData? {
+        if (!hasSupabaseConfig) return null
         return try {
             val dateStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
 
@@ -108,15 +114,18 @@ class HoroscopeRepository {
     }
 
     private suspend fun triggerEdgeFunction(): Boolean = withContext(Dispatchers.IO) {
+        if (!hasSupabaseConfig) return@withContext false
         try {
             val url = URL("${BuildConfig.SUPABASE_URL}/functions/v1/update-horoscopes")
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "POST"
+            connection.setRequestProperty("apikey", BuildConfig.SUPABASE_ANON_KEY)
             connection.setRequestProperty("Authorization", "Bearer ${BuildConfig.SUPABASE_ANON_KEY}")
             connection.setRequestProperty("Content-Type", "application/json")
             connection.connectTimeout = 15000
-            connection.readTimeout = 30000
+            connection.readTimeout = 45000
             connection.doOutput = true
+            connection.outputStream.use { it.write("{}".toByteArray(Charsets.UTF_8)) }
             val responseCode = connection.responseCode
             connection.disconnect()
             responseCode in 200..299

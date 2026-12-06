@@ -10,6 +10,71 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const EXPECTED_SIGNS = [
+  "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+  "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+];
+
+interface GroqHoroscopePayload {
+  horoscopes: Record<string, unknown>;
+  scores: Record<string, unknown>;
+}
+
+async function generateHoroscopesWithRetry(prompt: string, maxAttempts = 3): Promise<GroqHoroscopePayload> {
+  let lastError: unknown = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${GROQ_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-oss-120b",
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0.7,
+          max_completion_tokens: 16384,
+          response_format: { type: "json_object" },
+        }),
+      });
+
+      if (!groqResponse.ok) {
+        throw new Error(`Groq API hatası (${groqResponse.status}): ${await groqResponse.text()}`);
+      }
+
+      const groqData = await groqResponse.json();
+      const rawContent = groqData?.choices?.[0]?.message?.content;
+      if (typeof rawContent !== "string" || rawContent.trim().length === 0) {
+        throw new Error(`Groq boş içerik döndü (finish_reason=${groqData?.choices?.[0]?.finish_reason})`);
+      }
+
+      const parsed = JSON.parse(rawContent) as Partial<GroqHoroscopePayload>;
+      if (!parsed.horoscopes || !parsed.scores) {
+        throw new Error("Groq JSON çıktısında horoscopes veya scores eksik");
+      }
+
+      const missingSigns = EXPECTED_SIGNS.filter(
+        (sign) => !parsed.horoscopes?.[sign] || !parsed.scores?.[sign],
+      );
+      if (missingSigns.length > 0) {
+        throw new Error(`Eksik burç verileri: ${missingSigns.join(", ")}`);
+      }
+
+      return { horoscopes: parsed.horoscopes, scores: parsed.scores };
+    } catch (err) {
+      lastError = err;
+      console.warn(`⚠️ Deneme ${attempt}/${maxAttempts} başarısız:`, err);
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+      }
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -18,6 +83,16 @@ serve(async (req) => {
   try {
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
+    let forceRefresh = false;
+    if (req.method === "POST") {
+      try {
+        const body = await req.json();
+        forceRefresh = body?.force === true;
+      } catch {
+        // Empty or non-JSON POST body is fine
+      }
+    }
+
     // İstanbul saatine göre bugünün tarihini al
     const now = new Date();
     const istanbulDate = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
@@ -25,6 +100,23 @@ serve(async (req) => {
     const month = String(istanbulDate.getMonth() + 1).padStart(2, "0");
     const day = String(istanbulDate.getDate()).padStart(2, "0");
     const dateStr = `${year}-${month}-${day}`;
+
+    // Bugünün verisi zaten mevcutsa (ve force değilse) Groq kotası harcama
+    if (!forceRefresh) {
+      const { data: existingRow } = await supabase
+        .from("daily_horoscopes")
+        .select("date")
+        .eq("date", dateStr)
+        .maybeSingle();
+
+      if (existingRow) {
+        console.log(`ℹ️ ${dateStr} verisi zaten mevcut, üretim atlandı.`);
+        return new Response(JSON.stringify({ success: true, date: dateStr, cached: true }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
     const turkishDate = istanbulDate.toLocaleDateString("tr-TR", {
       day: "numeric",
       month: "long",
@@ -75,32 +167,12 @@ serve(async (req) => {
       }
     `;
 
-    // Groq API çağrısı
-    const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${GROQ_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "openai/gpt-oss-120b",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.7,
-        max_completion_tokens: 8192,
-        response_format: { type: "json_object" },
-      }),
-    });
-
-    if (!groqResponse.ok) {
-      throw new Error(`Groq API hatası: ${groqResponse.status} ${await groqResponse.text()}`);
-    }
-
-    const groqData = await groqResponse.json();
-    const responseJson = JSON.parse(groqData.choices[0].message.content);
+    // Groq API çağrısı (otomatik yeniden deneme ve tam burç doğrulaması ile)
+    const responseJson = await generateHoroscopesWithRetry(prompt);
 
     // Gelen 3 alanı (\n\n ile) tekil zengin bir metin olarak birleştir
     const formattedHoroscopes: Record<string, string> = {};
-    for (const [sign, content] of Object.entries(responseJson.horoscopes || {})) {
+    for (const [sign, content] of Object.entries(responseJson.horoscopes)) {
       if (content && typeof content === "object") {
         const c = content as { general?: string; love?: string; career?: string };
         const parts = [c.general, c.love, c.career].filter(Boolean);
@@ -113,11 +185,14 @@ serve(async (req) => {
     // Supabase'e kaydet (UPSERT)
     const { error } = await supabase
       .from("daily_horoscopes")
-      .upsert({
-        date: dateStr,
-        horoscopes: formattedHoroscopes,
-        scores: responseJson.scores,
-      });
+      .upsert(
+        {
+          date: dateStr,
+          horoscopes: formattedHoroscopes,
+          scores: responseJson.scores,
+        },
+        { onConflict: "date" },
+      );
 
     if (error) throw error;
 
