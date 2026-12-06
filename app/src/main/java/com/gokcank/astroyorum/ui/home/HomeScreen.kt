@@ -209,9 +209,9 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             ScoreIndicator("Aşk", currentScores.love, "❤️",
-                                color = RoseQuartz, modifier = Modifier.weight(1f))
+                                color = loveAccentColor(), modifier = Modifier.weight(1f))
                             ScoreIndicator("Kariyer", currentScores.career, "💼",
-                                color = GoldenStardust, modifier = Modifier.weight(1f))
+                                color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             ScoreIndicator("Sağlık", currentScores.health, "🌿",
                                 color = AquaGlow, modifier = Modifier.weight(1f))
                         }

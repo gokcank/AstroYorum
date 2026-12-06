@@ -35,7 +35,6 @@ fun MoonScreen(
     )
     val currentMonth = monthNames[today.get(java.util.Calendar.MONTH)]
     val currentYear = today.get(java.util.Calendar.YEAR)
-    val currentDay = today.get(java.util.Calendar.DAY_OF_MONTH)
 
     // Bu ay için ay fazları hesapla
     val monthlyPhases = remember { generateMonthlyPhases(currentMonth, currentYear) }
@@ -191,7 +190,6 @@ fun MoonScreen(
             items(monthlyPhases) { phase ->
                 MoonPhaseListItem(
                     phase = phase,
-                    isToday = phase.date.contains(currentDay.toString()),
                     modifier = Modifier.padding(horizontal = 16.dp)
                 )
             }
@@ -242,7 +240,6 @@ fun MoonScreen(
 @Composable
 private fun MoonPhaseListItem(
     phase: MoonPhase,
-    isToday: Boolean,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -250,14 +247,11 @@ private fun MoonPhaseListItem(
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(
-                if (isToday)
-                    Brush.horizontalGradient(listOf(AquaGlow.copy(0.2f), MaterialTheme.colorScheme.surfaceVariant))
-                else
-                    Brush.horizontalGradient(listOf(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.surface))
+                Brush.horizontalGradient(listOf(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.surface))
             )
             .border(
                 1.dp,
-                if (isToday) AquaGlow.copy(0.5f) else MaterialTheme.colorScheme.outline,
+                MaterialTheme.colorScheme.outline,
                 RoundedCornerShape(14.dp)
             )
             .padding(16.dp),
@@ -276,33 +270,12 @@ private fun MoonPhaseListItem(
         }
 
         Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = phase.phaseName,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (isToday) AquaGlow else MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold
-                )
-                if (isToday) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AquaGlow.copy(0.2f))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = "BUGÜN",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = AquaGlow,
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
+            Text(
+                text = phase.phaseName,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontWeight = FontWeight.Bold
+            )
             Text(
                 text = phase.date,
                 style = MaterialTheme.typography.bodySmall,

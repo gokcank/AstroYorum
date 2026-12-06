@@ -31,7 +31,8 @@ val AstroDarkText = Color(0xFFFDF8E1)         // Yıldız tozu krem / altın met
 val AstroDarkTextSecondary = Color(0xFFA0AEC0) // Koyu mod ikincil metin (Serin gri)
 
 val AquaGlow = Color(0xFF00B4D8)              // Turkuaz / Cyan vurgu
-val RoseQuartz = Color(0xFFFFB5A7)            // Uçuk pastel pembe
+val RoseQuartz = Color(0xFFFFB5A7)            // Uçuk pastel pembe (koyu mod)
+val RoseQuartzLight = Color(0xFFC23B5A)       // Koyu gül (açık modda yüksek kontrast)
 
 // Element renkleri
 val FireElement = Color(0xFFFF7B54)           // Canlı Ateş

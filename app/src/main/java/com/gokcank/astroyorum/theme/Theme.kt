@@ -5,7 +5,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+
+private val LocalIsDarkTheme = staticCompositionLocalOf { false }
+
+@Composable
+fun loveAccentColor(): Color = if (LocalIsDarkTheme.current) RoseQuartz else RoseQuartzLight
 
 // Holografik aydınlık tema
 private val AstroLightColorScheme = lightColorScheme(
@@ -88,9 +95,11 @@ fun AstroYorumTheme(
         AstroLightColorScheme
     }
 
-    androidx.compose.material3.MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(LocalIsDarkTheme provides useDarkTheme) {
+        androidx.compose.material3.MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

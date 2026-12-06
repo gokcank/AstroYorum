@@ -201,9 +201,9 @@ fun ZodiacScreen(
                     Spacer(Modifier.height(16.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         ScoreIndicator("❤️ Aşk & İlişki", currentScores.love, "❤️",
-                            color = RoseQuartz)
+                            color = loveAccentColor())
                         ScoreIndicator("💼 Kariyer & İş", currentScores.career, "💼",
-                            color = GoldenStardust)
+                            color = MaterialTheme.colorScheme.primary)
                         ScoreIndicator("🌿 Sağlık & Enerji", currentScores.health, "🌿",
                             color = AquaGlow)
                     }
