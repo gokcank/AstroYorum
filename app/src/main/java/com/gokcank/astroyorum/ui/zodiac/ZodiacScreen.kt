@@ -156,15 +156,7 @@ fun ZodiacScreen(
 
             // ─── Şans Bilgileri ─────────────────────────────────────────────
             item {
-                val currentScores = if (horoscopeUiState is com.gokcank.astroyorum.ui.main.HoroscopeUiState.Success) {
-                    horoscopeUiState.data.scores[selectedSign.englishName] ?: com.gokcank.astroyorum.data.ZodiacScores(selectedSign.loveScore, selectedSign.careerScore, selectedSign.healthScore)
-                } else {
-                    com.gokcank.astroyorum.data.ZodiacScores(selectedSign.loveScore, selectedSign.careerScore, selectedSign.healthScore)
-                }
-
-                val luckyNumber = if (currentScores.luckyNumber > 0) currentScores.luckyNumber else selectedSign.luckyNumber
-                val luckyStone = currentScores.luckyStone.ifEmpty { selectedSign.luckyStone }
-                val luckyColor = currentScores.luckyColor.ifEmpty { selectedSign.luckyColor }
+                val currentScores = horoscopeUiState.resolvedScoresFor(selectedSign)
 
                 AstroCard(
                     modifier = Modifier
@@ -177,20 +169,16 @@ fun ZodiacScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
-                        LuckyItem("🔢", "Sayı", luckyNumber.toString())
-                        LuckyItem("💎", "Taş", luckyStone)
-                        LuckyItem("🎨", "Renk", luckyColor)
+                        LuckyItem("🔢", "Sayı", currentScores.luckyNumber.toString())
+                        LuckyItem("💎", "Taş", currentScores.luckyStone)
+                        LuckyItem("🎨", "Renk", currentScores.luckyColor)
                     }
                 }
             }
 
             // ─── Skorlar ─────────────────────────────────────────────────────
             item {
-                val currentScores = if (horoscopeUiState is com.gokcank.astroyorum.ui.main.HoroscopeUiState.Success) {
-                    horoscopeUiState.data.scores[selectedSign.englishName] ?: com.gokcank.astroyorum.data.ZodiacScores(selectedSign.loveScore, selectedSign.careerScore, selectedSign.healthScore)
-                } else {
-                    com.gokcank.astroyorum.data.ZodiacScores(selectedSign.loveScore, selectedSign.careerScore, selectedSign.healthScore)
-                }
+                val currentScores = horoscopeUiState.resolvedScoresFor(selectedSign)
 
                 AstroCard(
                     modifier = Modifier
@@ -205,7 +193,7 @@ fun ZodiacScreen(
                         ScoreIndicator("💼 Kariyer & İş", currentScores.career, "💼",
                             color = MaterialTheme.colorScheme.primary)
                         ScoreIndicator("🌿 Sağlık & Enerji", currentScores.health, "🌿",
-                            color = AquaGlow)
+                            color = MaterialTheme.colorScheme.tertiary)
                     }
                 }
             }
@@ -237,7 +225,7 @@ private fun HoroscopeContent(
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),
                         strokeWidth = 2.dp,
-                        color = GoldenStardust
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(Modifier.width(12.dp))
                     Text(
@@ -265,8 +253,8 @@ private fun HoroscopeContent(
                     OutlinedButton(
                         onClick = onRetry,
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldenStardust),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, GoldenStardust.copy(alpha = 0.5f))
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                     ) {
                         Text("Tekrar Dene 🔄")
                     }
@@ -295,7 +283,7 @@ private fun LuckyItem(emoji: String, label: String, value: String) {
         Text(
             text = value,
             style = MaterialTheme.typography.titleSmall,
-            color = GoldenStardust,
+            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold
         )
         Text(

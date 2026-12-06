@@ -14,7 +14,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gokcank.astroyorum.BuildConfig
-import com.gokcank.astroyorum.theme.GoldenStardust
 import kotlinx.coroutines.delay
 
 @Composable
@@ -50,13 +49,13 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
                 text = "⭐",
                 fontSize = 80.sp,
                 modifier = Modifier.padding(bottom = 16.dp),
-                color = GoldenStardust.copy(alpha = alphaAnim)
+                color = MaterialTheme.colorScheme.primary.copy(alpha = alphaAnim)
             )
             
             Text(
                 text = "AstroYorum",
                 style = MaterialTheme.typography.displayMedium,
-                color = GoldenStardust.copy(alpha = alphaAnim),
+                color = MaterialTheme.colorScheme.primary.copy(alpha = alphaAnim),
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -71,7 +70,7 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
             Text(
                 text = "Geliştirici: gokcank",
                 style = MaterialTheme.typography.bodySmall,
-                color = GoldenStardust.copy(alpha = alphaAnim * 0.7f),
+                color = MaterialTheme.colorScheme.primary.copy(alpha = alphaAnim * 0.8f),
                 modifier = Modifier.padding(top = 8.dp)
             )
         }

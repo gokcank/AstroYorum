@@ -138,7 +138,7 @@ fun BirthChartScreen(
                             Text(
                                 text = signName,
                                 style = MaterialTheme.typography.labelMedium,
-                                color = GoldenStardust,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center
                             )
@@ -200,7 +200,7 @@ fun BirthChartScreen(
                             Text(
                                 text = sign,
                                 style = MaterialTheme.typography.labelLarge,
-                                color = GoldenStardust,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -239,17 +239,18 @@ private fun NatalChartCanvas(chartData: BirthChartData) {
     val aspects = remember(placements) { computeChartAspects(placements) }
     val textMeasurer = rememberTextMeasurer()
 
-    val outerStrokeColor = GoldenStardust.copy(alpha = 0.65f)
-    val dividerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
-    val innerRingColor = NebulaPurple.copy(alpha = 0.55f)
+    val outerStrokeColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+    val dividerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.28f)
+    val innerRingColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.6f)
     val zodiacLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
     val planetLabelColor = MaterialTheme.colorScheme.onSurface
-    val highlightSectorColor = GoldenStardust.copy(alpha = 0.14f)
+    val highlightSectorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
     val planetBadgeBg = MaterialTheme.colorScheme.surface
     val centerBgColor = MaterialTheme.colorScheme.surfaceVariant
-    val trineColor = NebulaPurple.copy(alpha = 0.45f)
-    val oppositionColor = RoseQuartzLight.copy(alpha = 0.55f)
-    val squareColor = MysticGold.copy(alpha = 0.55f)
+    val trineColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.55f)
+    val oppositionColor = loveAccentColor().copy(alpha = 0.65f)
+    val squareColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+    val majorPlanetTextColor = MaterialTheme.colorScheme.primary
 
     val chartSize = 310.dp
 
@@ -270,7 +271,7 @@ private fun NatalChartCanvas(chartData: BirthChartData) {
                         )
                     )
                 )
-                .border(2.dp, GoldenStardust.copy(0.55f), CircleShape),
+                .border(2.dp, MaterialTheme.colorScheme.primary.copy(0.65f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
@@ -283,6 +284,7 @@ private fun NatalChartCanvas(chartData: BirthChartData) {
                     innerRingColor = innerRingColor,
                     zodiacLabelColor = zodiacLabelColor,
                     planetLabelColor = planetLabelColor,
+                    majorPlanetTextColor = majorPlanetTextColor,
                     highlightSectorColor = highlightSectorColor,
                     planetBadgeBg = planetBadgeBg,
                     centerBgColor = centerBgColor,
@@ -299,7 +301,7 @@ private fun NatalChartCanvas(chartData: BirthChartData) {
                 Text(
                     text = chartData.sunSign,
                     style = MaterialTheme.typography.labelSmall,
-                    color = GoldenStardust,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
@@ -347,6 +349,7 @@ private fun DrawScope.drawNatalChart(
     innerRingColor: Color,
     zodiacLabelColor: Color,
     planetLabelColor: Color,
+    majorPlanetTextColor: Color,
     highlightSectorColor: Color,
     planetBadgeBg: Color,
     centerBgColor: Color,
@@ -494,7 +497,7 @@ private fun DrawScope.drawNatalChart(
         val textLayout = textMeasurer.measure(
             text = glyphText,
             style = TextStyle(
-                color = if (placement.isMajor) GoldenStardust else planetLabelColor,
+                color = if (placement.isMajor) majorPlanetTextColor else planetLabelColor,
                 fontSize = if (placement.isMajor) 9.sp else 8.sp,
                 fontWeight = if (placement.isMajor) FontWeight.Bold else FontWeight.Medium
             )

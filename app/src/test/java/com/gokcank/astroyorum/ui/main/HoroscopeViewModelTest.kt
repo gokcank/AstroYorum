@@ -1,6 +1,8 @@
 package com.gokcank.astroyorum.ui.main
 
 import com.gokcank.astroyorum.data.DailyAstroData
+import com.gokcank.astroyorum.data.ZodiacDatabase
+import com.gokcank.astroyorum.data.ZodiacScores
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -63,5 +65,34 @@ class HoroscopeViewModelTest {
         viewModel.fetchHoroscopes()
         advanceUntilIdle()
         assertEquals(HoroscopeUiState.Success(sample), viewModel.uiState.value)
+    }
+
+    @Test
+    fun resolvedScoresFor_prefersLiveLuckyValuesAndFallsBackToSignDefaults() {
+        val sign = ZodiacDatabase.getById(8) // Sagittarius / Yay
+        val liveScores = ZodiacScores(
+            love = 80,
+            career = 90,
+            health = 85,
+            luckyNumber = 9,
+            luckyStone = "",
+            luckyColor = "Altın"
+        )
+        val successState = HoroscopeUiState.Success(
+            DailyAstroData(
+                horoscopes = mapOf(sign.englishName to "Bugün."),
+                scores = mapOf(sign.englishName to liveScores)
+            )
+        )
+
+        val resolvedLive = successState.resolvedScoresFor(sign)
+        assertEquals(9, resolvedLive.luckyNumber)
+        assertEquals(sign.luckyStone, resolvedLive.luckyStone)
+        assertEquals("Altın", resolvedLive.luckyColor)
+
+        val fallback = HoroscopeUiState.Loading.resolvedScoresFor(sign)
+        assertEquals(sign.luckyNumber, fallback.luckyNumber)
+        assertEquals(sign.luckyStone, fallback.luckyStone)
+        assertEquals(sign.luckyColor, fallback.luckyColor)
     }
 }

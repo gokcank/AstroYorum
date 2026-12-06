@@ -25,7 +25,7 @@ import androidx.compose.material3.MaterialTheme
 @Composable
 fun AstroCard(
     modifier: Modifier = Modifier,
-    gradientColors: List<Color> = listOf(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.outline),
+    gradientColors: List<Color> = listOf(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.surface),
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -44,7 +44,10 @@ fun AstroCard(
                 .border(
                     width = 1.dp,
                     brush = Brush.linearGradient(
-                        listOf(GoldenStardust.copy(alpha = 0.4f), NebulaPurple.copy(alpha = 0.2f))
+                        listOf(
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.25f)
+                        )
                     ),
                     shape = RoundedCornerShape(20.dp)
                 )
@@ -62,7 +65,6 @@ fun ZodiacSignCard(
     modifier: Modifier = Modifier,
     isSelected: Boolean = false
 ) {
-    val borderColor = if (isSelected) GoldenStardust else MaterialTheme.colorScheme.outline
     val bgColors = if (isSelected)
         listOf(GoldenDim.copy(alpha = 0.3f), NebulaPurple.copy(alpha = 0.2f))
     else
@@ -77,7 +79,7 @@ fun ZodiacSignCard(
             )
             .border(
                 1.dp,
-                if (isSelected) GoldenStardust else MaterialTheme.colorScheme.outline,
+                if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                 RoundedCornerShape(16.dp)
             )
             .clickable { onClick() }
@@ -95,7 +97,7 @@ fun ZodiacSignCard(
             Text(
                 text = sign.name,
                 style = MaterialTheme.typography.labelMedium,
-                color = if (isSelected) GoldenStardust else MaterialTheme.colorScheme.onSurface,
+                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                 textAlign = TextAlign.Center
             )
@@ -113,7 +115,7 @@ fun ScoreIndicator(
     label: String,
     score: Int,
     emoji: String,
-    color: Color = GoldenStardust,
+    color: Color = MaterialTheme.colorScheme.primary,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -134,7 +136,7 @@ fun ScoreIndicator(
                 .height(6.dp)
                 .clip(RoundedCornerShape(3.dp)),
             color = color,
-            trackColor = MaterialTheme.colorScheme.outline,
+            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
         )
         Text(
             text = "%$score",
@@ -156,7 +158,7 @@ fun SectionHeader(
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall,
-            color = GoldenStardust,
+            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold
         )
         if (subtitle.isNotEmpty()) {
@@ -183,7 +185,7 @@ fun StarDivider(modifier: Modifier = Modifier) {
         )
         Text(
             text = "  ✦  ",
-            color = GoldenStardust,
+            color = MaterialTheme.colorScheme.primary,
             fontSize = 12.sp
         )
         HorizontalDivider(

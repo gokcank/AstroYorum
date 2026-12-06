@@ -76,7 +76,7 @@ fun MoonScreen(
                         Text(
                             text = "🌙 Ay Takvimi",
                             style = MaterialTheme.typography.headlineMedium,
-                            color = AquaGlow,
+                            color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
@@ -123,7 +123,7 @@ fun MoonScreen(
                         Text(
                             text = todayPhase.phaseName,
                             style = MaterialTheme.typography.headlineLarge,
-                            color = AquaGlow,
+                            color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
@@ -150,8 +150,8 @@ fun MoonScreen(
                                     .fillMaxWidth()
                                     .height(8.dp)
                                     .clip(RoundedCornerShape(4.dp)),
-                                color = AquaGlow,
-                                trackColor = MaterialTheme.colorScheme.outline
+                                color = MaterialTheme.colorScheme.tertiary,
+                                trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
                             )
                         }
 
@@ -162,7 +162,7 @@ fun MoonScreen(
                         Text(
                             text = "✨ ${todayPhase.energy}",
                             style = MaterialTheme.typography.titleSmall,
-                            color = GoldenStardust,
+                            color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center
                         )
                         Spacer(Modifier.height(8.dp))
@@ -214,7 +214,7 @@ fun MoonScreen(
                             Text(
                                 text = emoji,
                                 style = MaterialTheme.typography.titleMedium,
-                                color = AquaGlow,
+                                color = MaterialTheme.colorScheme.tertiary,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
@@ -284,7 +284,7 @@ private fun MoonPhaseListItem(
             Text(
                 text = phase.zodiacSign + " ✦ " + phase.energy,
                 style = MaterialTheme.typography.labelSmall,
-                color = GoldenStardust
+                color = MaterialTheme.colorScheme.primary
             )
         }
 
@@ -293,7 +293,7 @@ private fun MoonPhaseListItem(
             Text(
                 text = "${(phase.illumination * 100).toInt()}%",
                 style = MaterialTheme.typography.labelLarge,
-                color = AquaGlow,
+                color = MaterialTheme.colorScheme.tertiary,
                 fontWeight = FontWeight.Bold
             )
             Text(

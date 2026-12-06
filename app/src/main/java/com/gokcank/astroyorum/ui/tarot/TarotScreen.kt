@@ -90,7 +90,7 @@ fun TarotScreen(modifier: Modifier = Modifier) {
                         selectedMode = 0
                         isRevealed = false
                     }
-                    ModeChip("✨ 3 Kart Spreadi", selectedMode == 1, Modifier.weight(1f)) {
+                    ModeChip("✨ 3 Kart Açılımı", selectedMode == 1, Modifier.weight(1f)) {
                         selectedMode = 1
                         isRevealed = false
                     }
@@ -159,11 +159,11 @@ private fun ModeChip(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (isSelected) NebulaPurple.copy(0.4f) else MaterialTheme.colorScheme.surfaceVariant
+                if (isSelected) MaterialTheme.colorScheme.secondary.copy(0.22f) else MaterialTheme.colorScheme.surfaceVariant
             )
             .border(
                 1.dp,
-                if (isSelected) NebulaPurple else MaterialTheme.colorScheme.outline,
+                if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline,
                 RoundedCornerShape(12.dp)
             )
             .clickable { onClick() }
@@ -255,7 +255,7 @@ private fun AnimatedTarotCard(
             )
             .border(
                 2.dp,
-                if (isRevealed) GoldenStardust else NebulaPurple,
+                if (isRevealed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
                 RoundedCornerShape(16.dp)
             )
             .clickable { onClick() },
@@ -272,7 +272,7 @@ private fun AnimatedTarotCard(
                 Text(
                     text = card.name,
                     style = MaterialTheme.typography.titleMedium,
-                    color = GoldenStardust,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
@@ -293,7 +293,7 @@ private fun AnimatedTarotCard(
                 Text(
                     text = "Kartına\nOdaklan",
                     style = MaterialTheme.typography.labelLarge,
-                    color = NebulaPurple,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     textAlign = TextAlign.Center
                 )
             }
@@ -310,7 +310,7 @@ private fun CardDetails(card: TarotCard) {
         Text(
             text = "✅ Olumlu",
             style = MaterialTheme.typography.labelLarge,
-            color = AquaGlow,
+            color = MaterialTheme.colorScheme.tertiary,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(4.dp))
@@ -323,7 +323,7 @@ private fun CardDetails(card: TarotCard) {
         Text(
             text = "🔄 Olumsuz",
             style = MaterialTheme.typography.labelLarge,
-            color = RoseQuartz,
+            color = loveAccentColor(),
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(4.dp))
@@ -338,7 +338,7 @@ private fun CardDetails(card: TarotCard) {
         Text(
             text = "🏷️ Anahtar Kelimeler",
             style = MaterialTheme.typography.labelLarge,
-            color = GoldenStardust
+            color = MaterialTheme.colorScheme.primary
         )
         Spacer(Modifier.height(8.dp))
         @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -350,14 +350,14 @@ private fun CardDetails(card: TarotCard) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(GoldenStardust.copy(0.15f))
-                        .border(1.dp, GoldenStardust.copy(0.4f), RoundedCornerShape(20.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(0.14f))
+                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(0.4f), RoundedCornerShape(20.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = kw,
                         style = MaterialTheme.typography.labelSmall,
-                        color = GoldenStardust
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -408,7 +408,7 @@ private fun ThreeCardSection(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelSmall,
-                        color = GoldenStardust,
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(8.dp))
@@ -437,7 +437,7 @@ private fun ThreeCardSection(
             Text(
                 text = "👆 Anlamlarını öğrenmek için kartlara dokunun",
                 style = MaterialTheme.typography.bodySmall,
-                color = AquaGlow,
+                color = MaterialTheme.colorScheme.tertiary,
                 textAlign = TextAlign.Center
             )
         }
@@ -449,14 +449,14 @@ private fun ThreeCardSection(
             onDismissRequest = { selectedCardDetails = null },
             confirmButton = {
                 TextButton(onClick = { selectedCardDetails = null }) {
-                    Text("Kapat", color = AquaGlow)
+                    Text("Kapat", color = MaterialTheme.colorScheme.tertiary)
                 }
             },
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(text = selectedCardDetails!!.emoji, fontSize = 28.sp)
-                    Text(text = selectedCardDetails!!.name, color = GoldenStardust)
+                    Text(text = selectedCardDetails!!.name, color = MaterialTheme.colorScheme.primary)
                 }
             },
             text = {
@@ -502,7 +502,7 @@ private fun AnimatedMiniCardView(card: TarotCard, isRevealed: Boolean, onClick: 
             )
             .border(
                 1.dp,
-                if (isRevealed) GoldenStardust.copy(0.6f) else MaterialTheme.colorScheme.outline,
+                if (isRevealed) MaterialTheme.colorScheme.primary.copy(0.6f) else MaterialTheme.colorScheme.outline,
                 RoundedCornerShape(12.dp)
             )
             .clickable { onClick() },
@@ -518,7 +518,7 @@ private fun AnimatedMiniCardView(card: TarotCard, isRevealed: Boolean, onClick: 
                 Text(
                     text = card.name,
                     style = MaterialTheme.typography.labelSmall,
-                    color = GoldenStardust,
+                    color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Center,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,

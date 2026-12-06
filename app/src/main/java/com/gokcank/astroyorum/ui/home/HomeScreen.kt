@@ -90,8 +90,8 @@ fun HomeScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(GoldenStardust.copy(alpha = 0.12f))
-                            .border(1.dp, GoldenStardust.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                     ) {
                         Text(
@@ -125,7 +125,7 @@ fun HomeScreen(
                             Text(
                                 text = "Günlük Yorumun",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = GoldenStardust
+                                color = MaterialTheme.colorScheme.primary
                             )
                             Text(
                                 text = sign.name,
@@ -172,8 +172,8 @@ fun HomeScreen(
                             OutlinedButton(
                                 onClick = onRetry,
                                 shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldenStardust),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, GoldenStardust.copy(alpha = 0.5f))
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                             ) {
                                 Text("Tekrar Dene 🔄")
                             }
@@ -197,11 +197,7 @@ fun HomeScreen(
 
                         Spacer(Modifier.height(16.dp))
 
-                        val currentScores = if (horoscopeUiState is com.gokcank.astroyorum.ui.main.HoroscopeUiState.Success) {
-                            horoscopeUiState.data.scores[sign.englishName] ?: ZodiacScores(sign.loveScore, sign.careerScore, sign.healthScore)
-                        } else {
-                            ZodiacScores(sign.loveScore, sign.careerScore, sign.healthScore)
-                        }
+                        val currentScores = horoscopeUiState.resolvedScoresFor(sign)
 
                         // Bugünün skorları
                         Row(
@@ -213,23 +209,19 @@ fun HomeScreen(
                             ScoreIndicator("Kariyer", currentScores.career, "💼",
                                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             ScoreIndicator("Sağlık", currentScores.health, "🌿",
-                                color = AquaGlow, modifier = Modifier.weight(1f))
+                                color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.weight(1f))
                         }
 
                         Spacer(Modifier.height(12.dp))
 
                         // Şanslı bilgiler
-                        val luckyNumber = if (currentScores.luckyNumber > 0) currentScores.luckyNumber else sign.luckyNumber
-                        val luckyStone = currentScores.luckyStone.ifEmpty { sign.luckyStone }
-                        val luckyColor = currentScores.luckyColor.ifEmpty { sign.luckyColor }
-
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceEvenly
                         ) {
-                            LuckyChip("🔢 $luckyNumber", "Sayı")
-                            LuckyChip("💎 $luckyStone", "Taş")
-                            LuckyChip("🎨 $luckyColor", "Renk")
+                            LuckyChip("🔢 ${currentScores.luckyNumber}", "Sayı")
+                            LuckyChip("💎 ${currentScores.luckyStone}", "Taş")
+                            LuckyChip("🎨 ${currentScores.luckyColor}", "Renk")
                         }
 
                         Spacer(Modifier.height(12.dp))
@@ -241,8 +233,8 @@ fun HomeScreen(
                             },
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = GoldenStardust.copy(0.15f),
-                                contentColor = GoldenStardust
+                                containerColor = MaterialTheme.colorScheme.primary.copy(0.14f),
+                                contentColor = MaterialTheme.colorScheme.primary
                             ),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -309,7 +301,7 @@ fun HomeScreen(
                             Text(
                                 text = "Bugün: ${moonPhase.phaseName}",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = AquaGlow,
+                                color = MaterialTheme.colorScheme.tertiary,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
@@ -396,7 +388,7 @@ fun HomeScreen(
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                         ),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, NebulaPurple),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.secondary),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Text("Tarot Falına Bak →")
@@ -413,13 +405,15 @@ private fun LuckyChip(value: String, label: String) {
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(8.dp))
-                .background(MaterialTheme.colorScheme.background.copy(0.5f))
+                .background(MaterialTheme.colorScheme.background.copy(0.7f))
+                .border(0.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
                 .padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
             Text(
                 text = value,
                 style = MaterialTheme.typography.labelSmall,
-                color = GoldenStardust
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
             )
         }
         Text(

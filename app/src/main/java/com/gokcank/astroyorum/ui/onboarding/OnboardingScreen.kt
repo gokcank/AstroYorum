@@ -54,7 +54,7 @@ fun OnboardingScreen(
         // Yıldızlar arka plan dekorasyonu
         Text(
             text = "✦ ✧ ⋆ ✦ ✧ ⋆ ✦ ✧ ⋆ ✦ ✧ ⋆ ✦",
-            color = GoldenStardust.copy(alpha = 0.15f),
+            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
             fontSize = 14.sp,
             modifier = Modifier
                 .align(Alignment.TopCenter)
@@ -84,7 +84,7 @@ fun OnboardingScreen(
             Text(
                 text = "AstroYorum",
                 style = MaterialTheme.typography.displayMedium,
-                color = GoldenStardust,
+                color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
             Text(
@@ -141,9 +141,9 @@ fun OnboardingScreen(
                         onClick = { currentStep-- },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = GoldenStardust
+                            contentColor = MaterialTheme.colorScheme.primary
                         ),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, GoldenStardust)
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                     ) {
                         Text("← Geri")
                     }
@@ -216,7 +216,7 @@ private fun StepIndicator(currentStep: Int, totalSteps: Int) {
                     .width(if (isActive) 32.dp else 16.dp)
                     .clip(RoundedCornerShape(2.dp))
                     .background(
-                        if (isActive || isDone) GoldenStardust
+                        if (isActive || isDone) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.outline
                     )
             )
@@ -250,10 +250,10 @@ private fun StepOne(name: String, onNameChange: (String) -> Unit) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = GoldenStardust,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
                 unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                focusedLabelColor = GoldenStardust,
-                cursorColor = GoldenStardust,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                cursorColor = MaterialTheme.colorScheme.primary,
                 focusedTextColor = MaterialTheme.colorScheme.onSurface,
                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface
             ),
@@ -324,14 +324,14 @@ private fun StepTwo(
                         listOf(GoldenDim.copy(0.3f), NebulaPurple.copy(0.2f))
                     )
                 )
-                .border(1.dp, GoldenStardust.copy(0.5f), RoundedCornerShape(12.dp))
+                .border(1.dp, MaterialTheme.colorScheme.primary.copy(0.5f), RoundedCornerShape(12.dp))
                 .padding(12.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = "${sign.emoji} Güneş Burcun: ${sign.name}",
                 style = MaterialTheme.typography.titleMedium,
-                color = GoldenStardust,
+                color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -356,10 +356,10 @@ private fun NumberField(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         modifier = modifier,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = GoldenStardust,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-            focusedLabelColor = GoldenStardust,
-            cursorColor = GoldenStardust,
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            cursorColor = MaterialTheme.colorScheme.primary,
             focusedTextColor = MaterialTheme.colorScheme.onSurface,
             unfocusedTextColor = MaterialTheme.colorScheme.onSurface
         ),
@@ -392,10 +392,10 @@ private fun StepThree(city: String, gender: String, onCityChange: (String) -> Un
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = GoldenStardust,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
                 unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                focusedLabelColor = GoldenStardust,
-                cursorColor = GoldenStardust,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                cursorColor = MaterialTheme.colorScheme.primary,
                 focusedTextColor = MaterialTheme.colorScheme.onSurface,
                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface
             ),
@@ -423,7 +423,7 @@ private fun StepThree(city: String, gender: String, onCityChange: (String) -> Un
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             1.dp,
-                            if (city == c) GoldenStardust else MaterialTheme.colorScheme.outline,
+                            if (city == c) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                             RoundedCornerShape(8.dp)
                         )
                         .clickable { onCityChange(c) }
@@ -433,7 +433,7 @@ private fun StepThree(city: String, gender: String, onCityChange: (String) -> Un
                     Text(
                         text = c,
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (city == c) GoldenStardust else MaterialTheme.colorScheme.onSurface,
+                        color = if (city == c) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -460,7 +460,7 @@ private fun StepThree(city: String, gender: String, onCityChange: (String) -> Un
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             1.dp,
-                            if (gender == g) GoldenStardust else MaterialTheme.colorScheme.outline,
+                            if (gender == g) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                             RoundedCornerShape(8.dp)
                         )
                         .clickable { onGenderChange(g) }
@@ -470,7 +470,7 @@ private fun StepThree(city: String, gender: String, onCityChange: (String) -> Un
                     Text(
                         text = g,
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (gender == g) GoldenStardust else MaterialTheme.colorScheme.onSurface,
+                        color = if (gender == g) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
                 }

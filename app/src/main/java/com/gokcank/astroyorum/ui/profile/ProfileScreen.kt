@@ -32,11 +32,13 @@ import androidx.compose.material3.MaterialTheme
 @Composable
 fun ProfileScreen(
     userProfile: UserProfile,
+    horoscopeUiState: com.gokcank.astroyorum.ui.main.HoroscopeUiState = com.gokcank.astroyorum.ui.main.HoroscopeUiState.Loading,
     onSaveProfile: (UserProfile) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val sign = ZodiacDatabase.getById(userProfile.zodiacSignId)
+    val dailyScores = horoscopeUiState.resolvedScoresFor(sign)
     var showEditDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
@@ -82,7 +84,7 @@ fun ProfileScreen(
                             )
                         )
                     )
-                    .border(1.dp, GoldenStardust.copy(0.3f), RoundedCornerShape(24.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(0.3f), RoundedCornerShape(24.dp))
                     .padding(24.dp)
             ) {
                 Column(
@@ -99,7 +101,7 @@ fun ProfileScreen(
                                     listOf(GoldenDim.copy(0.5f), MaterialTheme.colorScheme.surfaceVariant)
                                 )
                             )
-                            .border(2.dp, GoldenStardust.copy(0.6f), CircleShape),
+                            .border(2.dp, MaterialTheme.colorScheme.primary.copy(0.6f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(text = sign.emoji, fontSize = 48.sp)
@@ -110,7 +112,7 @@ fun ProfileScreen(
                     Text(
                         text = userProfile.name.ifEmpty { "Yolcu" },
                         style = MaterialTheme.typography.headlineMedium,
-                        color = GoldenStardust,
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold
                     )
 
@@ -162,8 +164,8 @@ fun ProfileScreen(
                     Button(
                         onClick = { showEditDialog = true },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = GoldenStardust.copy(0.15f),
-                            contentColor = GoldenStardust
+                            containerColor = MaterialTheme.colorScheme.primary.copy(0.14f),
+                            contentColor = MaterialTheme.colorScheme.primary
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
@@ -187,9 +189,9 @@ fun ProfileScreen(
                 listOf(
                     Triple("☀️", "Güneş Burcu", sign.name),
                     Triple(sign.elementEmoji, "Element", sign.element),
-                    Triple("💎", "Şans Taşı", sign.luckyStone),
-                    Triple("🔢", "Şans Sayısı", sign.luckyNumber.toString()),
-                    Triple("🎨", "Şans Rengi", sign.luckyColor)
+                    Triple("💎", "Şans Taşı", dailyScores.luckyStone),
+                    Triple("🔢", "Şans Sayısı", dailyScores.luckyNumber.toString()),
+                    Triple("🎨", "Şans Rengi", dailyScores.luckyColor)
                 ).forEach { (emoji, label, value) ->
                     Row(
                         modifier = Modifier
@@ -208,7 +210,7 @@ fun ProfileScreen(
                         Text(
                             text = value,
                             style = MaterialTheme.typography.titleSmall,
-                            color = GoldenStardust,
+                            color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -242,10 +244,13 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(if (isSelected) GoldenStardust.copy(0.2f) else MaterialTheme.colorScheme.outline)
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.primary.copy(0.16f)
+                                    else MaterialTheme.colorScheme.surfaceVariant
+                                )
                                 .border(
                                     1.dp,
-                                    if (isSelected) GoldenStardust else androidx.compose.ui.graphics.Color.Transparent,
+                                    if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                                     RoundedCornerShape(12.dp)
                                 )
                                 .clickable {
@@ -257,7 +262,7 @@ fun ProfileScreen(
                             Text(
                                 text = label,
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = if (isSelected) GoldenStardust else MaterialTheme.colorScheme.onSurface,
+                                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                             )
                         }
@@ -306,8 +311,8 @@ fun ProfileScreen(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldenStardust),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, GoldenStardust),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("🐞 Hata Bildir")
@@ -318,7 +323,7 @@ fun ProfileScreen(
                 Text(
                     text = "Yasal Uyarı ve Sorumluluk Reddi: Bu uygulama yalnızca eğlence ve kişisel gelişim amaçlıdır. Astroloji ve tarot okumaları kesin yargılar içermez, tıbbi, hukuki veya finansal tavsiye yerine geçemez.",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.6f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.85f),
                     textAlign = TextAlign.Center
                 )
             }
@@ -378,7 +383,7 @@ private fun EditProfileDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
         title = {
-            Text("Profili Düzenle", color = GoldenStardust, fontWeight = FontWeight.Bold)
+            Text("Profili Düzenle", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -389,9 +394,9 @@ private fun EditProfileDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = GoldenStardust,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
                         unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedLabelColor = GoldenStardust,
+                        focusedLabelColor = MaterialTheme.colorScheme.primary,
                         focusedTextColor = MaterialTheme.colorScheme.onSurface,
                         unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                     ),
@@ -406,7 +411,7 @@ private fun EditProfileDialog(
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = GoldenStardust, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface, unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                         )
                     )
@@ -417,7 +422,7 @@ private fun EditProfileDialog(
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = GoldenStardust, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface, unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                         )
                     )
@@ -428,7 +433,7 @@ private fun EditProfileDialog(
                         singleLine = true,
                         modifier = Modifier.weight(1.2f),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = GoldenStardust, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface, unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                         )
                     )
@@ -442,7 +447,7 @@ private fun EditProfileDialog(
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = GoldenStardust, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface, unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                         )
                     )
@@ -453,7 +458,7 @@ private fun EditProfileDialog(
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = GoldenStardust, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface, unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                         )
                     )
@@ -466,9 +471,9 @@ private fun EditProfileDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = GoldenStardust,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
                         unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedLabelColor = GoldenStardust,
+                        focusedLabelColor = MaterialTheme.colorScheme.primary,
                         focusedTextColor = MaterialTheme.colorScheme.onSurface,
                         unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                     ),
@@ -476,7 +481,7 @@ private fun EditProfileDialog(
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("Cinsiyet", color = GoldenStardust, style = MaterialTheme.typography.labelMedium)
+                Text("Cinsiyet", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
                 val genders = listOf("Kadın", "Erkek", "Belirtmek İstemiyorum")
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -490,7 +495,7 @@ private fun EditProfileDialog(
                                 .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .border(
                                     1.dp,
-                                    if (gender == g) GoldenStardust else MaterialTheme.colorScheme.outline,
+                                    if (gender == g) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                                     RoundedCornerShape(8.dp)
                                 )
                                 .clickable { gender = g }
@@ -500,7 +505,7 @@ private fun EditProfileDialog(
                             Text(
                                 text = g,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (gender == g) GoldenStardust else MaterialTheme.colorScheme.onSurface,
+                                color = if (gender == g) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                 textAlign = TextAlign.Center
                             )
                         }

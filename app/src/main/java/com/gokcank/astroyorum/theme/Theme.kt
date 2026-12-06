@@ -16,31 +16,31 @@ fun loveAccentColor(): Color = if (LocalIsDarkTheme.current) RoseQuartz else Ros
 
 // Holografik aydınlık tema
 private val AstroLightColorScheme = lightColorScheme(
-    primary = Color(0xFFA67C00),
+    primary = Color(0xFF8A6400),
     onPrimary = AstroBackground,
     primaryContainer = GoldenDim,
     onPrimaryContainer = Color(0xFF5C4300),
 
-    secondary = NebulaPurple,
+    secondary = Color(0xFF7B2CBF),
     onSecondary = AstroDarkText,
-    secondaryContainer = AstroCard,
+    secondaryContainer = Color(0xFFEBD9FC),
     onSecondaryContainer = Color(0xFF5A189A),
 
-    tertiary = AquaGlow,
+    tertiary = Color(0xFF007796),
     onTertiary = AstroBackground,
-    tertiaryContainer = AstroCardLight,
-    onTertiaryContainer = AquaGlow,
+    tertiaryContainer = Color(0xFFD8F3FA),
+    onTertiaryContainer = Color(0xFF004E64),
 
     background = AstroBackground,
     onBackground = AstroText,
 
     surface = AstroSurface,
     onSurface = AstroText,
-    surfaceVariant = AstroCard,
+    surfaceVariant = Color(0xCCFFFFFF),
     onSurfaceVariant = AstroTextSecondary,
 
-    outline = AstroCardLight,
-    outlineVariant = AstroCard,
+    outline = Color(0x336B21A8),
+    outlineVariant = Color(0x1F6B21A8),
 
     error = Color(0xFFFF6B6B),
     onError = AstroBackground,

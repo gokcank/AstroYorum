@@ -227,6 +227,7 @@ private fun AstroMainApp(
                     3 -> MoonScreen(horoscopeUiState = horoscopeUiState)
                     4 -> ProfileScreen(
                         userProfile = userProfile,
+                        horoscopeUiState = horoscopeUiState,
                         onSaveProfile = onSaveProfile
                     )
                 }
